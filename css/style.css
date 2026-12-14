@@ -160,7 +160,7 @@ code { font-family: var(--mono); background: rgba(15, 23, 42, 0.07); padding: 2p
 .shots:hover .shot { animation-play-state: paused; }
 .shot:hover { transform: translateY(-5px); box-shadow: 0 18px 32px rgba(37, 99, 235, 0.22); border-color: var(--primary); }
 .shot img { width: 100%; border-radius: 12px; display: block; }
-.shot span { display: block; margin-top: 10px; font-size: 0.78rem; color: #e2e8f0; font-family: var(--mono); text-align: center; font-weight: 600; }
+.shot span { display: block; margin-top: 10px; font-size: 0.76rem; color: #e2e8f0; font-family: var(--mono); text-align: center; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Languages Table */
 .lang-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 0.92rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); }

@@ -39,8 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
       root.style.setProperty("--shot-w", Math.min(205, cardW) + "px");
     } else {
       const wrapW = Math.min(w >= 1440 ? 1300 : 1160, w - 48);
-      const cardW = Math.floor((wrapW - 150) / 5);
-      root.style.setProperty("--shot-w", Math.max(185, Math.min(224, cardW)) + "px");
+      const cardW = Math.floor((wrapW - 190) / 5);
+      root.style.setProperty("--shot-w", Math.max(176, Math.min(220, cardW)) + "px");
     }
   }
 
