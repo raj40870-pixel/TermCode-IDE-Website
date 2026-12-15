@@ -186,18 +186,21 @@
           </li>
           <li>
             <strong>Internet Access (INTERNET / ACCESS_NETWORK_STATE):</strong> 
-            Used solely to download pre-compiled, verified compiler toolchains from our official GitHub Releases CDN when you choose to run code, and to check for optional app updates. No user data or code is ever sent over the network.
+            Used to download SHA-256-verified compiler toolchains over HTTPS from our official GitHub Releases CDN, load pages in the optional In-App Browser, connect directly to GitHub when you use Git features, or send prompts directly from your device to your chosen AI provider if you enable the optional BYOK AI Assistant.
           </li>
         </ul>
       </div>
 
       <div class="policy-section">
-        <h2>4. On-Device Code Execution &amp; Security</h2>
+        <h2>4. On-Device Code Execution, BYOK AI &amp; Security</h2>
         <p>
           All compilation, execution, and terminal processes run directly on your phone's CPU inside a sandboxed Linux userland environment (<code>/data/data/app.code.editor/files/usr/</code>).
         </p>
         <p>
-          All temporary binaries (such as <code>.out</code> or <code>.class</code> files) are stored in an isolated cache directory (<code>.bin_cache</code>) and automatically purged after 24 hours to protect your storage and device security.
+          If you use the optional <strong>BYOK (Bring Your Own Key) AI Assistant</strong> in v1.43, your API key is encrypted locally on-device using hardware-backed <strong>AndroidKeyStore (AES-256-GCM)</strong> and your prompts are sent directly from your device to the AI provider you selected (such as Google Gemini, OpenAI, Groq, or OpenRouter). CodeEditor IDE does not operate any backend server that stores your API keys, prompts, or source code.
+        </p>
+        <p>
+          All temporary binaries (such as <code>.out</code> or <code>.class</code> files) are stored in an isolated cache directory (<code>.bin_cache</code>) to protect your storage and device security.
         </p>
       </div>
 
@@ -231,14 +234,14 @@
           <p style="margin-bottom: 8px;"><strong>Application Name:</strong> CodeEditor IDE - Mobile Coding</p>
           <p style="margin-bottom: 8px;"><strong>Developer Name:</strong> Kamaljit</p>
           <p style="margin-bottom: 8px;"><strong>Organization / Entity:</strong> CodeEditor IDE Developer Team</p>
-          <p style="margin-bottom: 8px;"><strong>Developer's Email ID:</strong> <a href="mailto:raj40870@gmail.com" class="contact-link">raj40870@gmail.com</a></p>
-          <p style="margin-bottom: 8px;"><strong>Developer Support Email ID:</strong> <a href="mailto:kamaljit444501@gmail.com" class="contact-link">kamaljit444501@gmail.com</a></p>
+          <p style="margin-bottom: 8px;"><strong>Developer's Email ID:</strong> <a href="mailto:codeeditor.mobile.ide@gmail.com" class="contact-link">codeeditor.mobile.ide@gmail.com</a></p>
+          <p style="margin-bottom: 8px;"><strong>Developer Support Email ID:</strong> <a href="mailto:codeeditor.mobile.ide@gmail.com" class="contact-link">codeeditor.mobile.ide@gmail.com</a></p>
           <p style="margin-bottom: 8px;"><strong>Grievance Officer Name:</strong> Kamaljit (Grievance Redressal Officer)</p>
-          <p style="margin-bottom: 8px;"><strong>Grievance Officer's Email ID:</strong> <a href="mailto:raj40870@gmail.com" class="contact-link">raj40870@gmail.com</a></p>
+          <p style="margin-bottom: 8px;"><strong>Grievance Officer's Email ID:</strong> <a href="mailto:codeeditor.mobile.ide@gmail.com" class="contact-link">codeeditor.mobile.ide@gmail.com</a></p>
           <p style="margin-bottom: 8px;"><strong>Official Web Portal:</strong> <a href="https://termcode-ide-website.pages.dev/" class="contact-link">https://termcode-ide-website.pages.dev/</a></p>
           <p style="margin-bottom: 8px;"><strong>Direct Privacy Policy URL:</strong> <a href="https://termcode-ide-website.pages.dev/privacy.html" class="contact-link">https://termcode-ide-website.pages.dev/privacy.html</a></p>
           <p style="margin-bottom: 8px;"><strong>Jurisdiction &amp; Country:</strong> Punjab, India</p>
-          <p style="font-size: 0.92rem; color: var(--text-main); margin-top: 14px; line-height: 1.6;">If you have any issue, inquiry, or if you are facing any problem in the app, you can send us an email at <a href="mailto:kamaljit444501@gmail.com" class="contact-link">kamaljit444501@gmail.com</a>. We will try to reply to your message as soon as possible. We also welcome your honest feedback and suggestions! Let us know your opinion about the app, what we can improve, or what new features you would like to see next.</p>
+          <p style="font-size: 0.92rem; color: var(--text-main); margin-top: 14px; line-height: 1.6;">If you have any issue, inquiry, or if you are facing any problem in the app, you can send us an email at <a href="mailto:codeeditor.mobile.ide@gmail.com" class="contact-link">codeeditor.mobile.ide@gmail.com</a>. We will try to reply to your message as soon as possible. We also welcome your honest feedback and suggestions! Let us know your opinion about the app, what we can improve, or what new features you would like to see next.</p>
         </div>
       </div>
     </div>
@@ -249,7 +252,7 @@
     <div class="container">
       <div class="footer-bottom">
         <div>&copy; 2026 CodeEditor IDE - Mobile Coding. All Rights Reserved.</div>
-        <div style="font-size: 0.85rem; color: var(--text-dim); margin-top: 4px;">Developer: <a href="mailto:raj40870@gmail.com" class="footer-support-link">raj40870@gmail.com</a> &bull; Support: <a href="mailto:kamaljit444501@gmail.com" class="footer-support-link">kamaljit444501@gmail.com</a></div>
+        <div style="font-size: 0.85rem; color: var(--text-dim); margin-top: 4px;">Contact &amp; Support: <a href="mailto:codeeditor.mobile.ide@gmail.com" class="footer-support-link">codeeditor.mobile.ide@gmail.com</a></div>
       </div>
     </div>
   </footer>
