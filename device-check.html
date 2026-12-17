@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check My Device — CodeEditor IDE v1.43</title>
+  <link rel="canonical" href="https://termcode-ide-website.pages.dev/device-check.html" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=19" />
+  <style>
+    .dc-hero { padding: clamp(32px, 4vw, 56px) 0 36px; border-bottom: 1px solid var(--border); }
+    .dc-scanner {
+      background: #0f172a; color: #f8fafc; border-radius: 18px;
+      padding: clamp(20px, 3vw, 32px); border: 1px solid #334155;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+    }
+    .dc-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .dc-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .dc-spec-tile {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .dc-spec-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dc-icon { font-size: 1.5rem; }
+    .dc-tag {
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+    }
+    .dc-tag-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .dc-tag-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .dc-tag-red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .dc-val { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+    .dc-sub { font-size: 0.87rem; color: var(--muted); line-height: 1.5; }
+    .dc-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .dc-chip {
+      font-family: var(--mono); font-size: 0.78rem; padding: 6px 12px;
+      border-radius: 8px; border: 1px solid #334155; background: #1e293b;
+      color: #e2e8f0; cursor: pointer; transition: all 0.15s;
+    }
+    .dc-chip.active { background: var(--green); border-color: var(--green); color: #ffffff; font-weight: 700; }
+    .dc-verdict {
+      margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+      font-size: 0.92rem; line-height: 1.55; border: 1px solid;
+    }
+    .dc-verdict.ok { background: rgba(22, 163, 74, 0.14); border-color: #4ade80; color: #dcfce7; }
+    .dc-verdict.warn { background: rgba(234, 179, 8, 0.14); border-color: #facc15; color: #fef9c3; }
+    .dc-verdict.bad { background: rgba(239, 68, 68, 0.16); border-color: #f87171; color: #fee2e2; }
+    .dc-list-card {
+      background: #ffffff; border-radius: 16px; padding: 24px;
+      border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+    }
+    .dc-list-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .dc-list-card li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; color: #334155; line-height: 1.5;
+      padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .dc-meter-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+    .dc-size-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ticker">
+    <marquee behavior="scroll" direction="left" scrollamount="5">
+      CodeEditor IDE v1.43 Device Compatibility Checker • 64-bit ARM (aarch64) • 43 Offline Languages • Pro Browser :8080 • BYOK AI Assistant
+    </marquee>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="CodeEditor IDE" />
+        <div>
+          CodeEditor IDE
+          <small>MOBILE CODING</small>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#preview">v1.42 Pro UI</a></li>
+        <li><a href="index.html#languages">43 Languages</a></li>
+        <li><a href="device-check.html" style="color:var(--green);font-weight:700;">Check My Device</a></li>
+        <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE" target="_blank">Open Source</a></li>
+      </ul>
+      <a href="index.html#download" class="btn btn-green">📱 Get App (QR / Releases)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="dc-hero">
+      <div class="wrap dc-grid-2" style="align-items:center;">
+        <div>
+          <div class="pill"><span class="pill-dot"></span> v1.43 COMPATIBILITY &amp; PERFORMANCE CHECK</div>
+          <h1>Check Your Device for Smooth v1.43 Coding</h1>
+          <p style="color:var(--muted);font-size:1rem;margin-bottom:20px;max-width:580px;">
+            Verify if your Android phone is ready to run <strong>CodeEditor IDE v1.43</strong> (43 native Linux compilers, PRoot terminal, <code>:8080</code> Pro Browser &amp; BYOK AI Assistant) smoothly without lag or crashes.
+          </p>
+          <div class="cta-row">
+            <button type="button" id="btn-scan-device" class="btn btn-green">🔍 Scan My Device Now</button>
+            <a href="index.html#download" class="btn">📦 Go to Official Downloads</a>
+          </div>
+        </div>
+
+        <div class="dc-scanner">
+          <div class="spec-head" style="margin-bottom:14px;">
+            <span class="dot" style="background:#ef4444"></span>
+            <span class="dot" style="background:#eab308"></span>
+            <span class="dot" style="background:#22c55e"></span>
+            <span style="margin-left:6px">device-compatibility.sh</span>
+          </div>
+          <div class="spec-row"><span>Detected OS</span><span id="det-os">Detecting...</span></div>
+          <div class="spec-row"><span>CPU Threads</span><span id="det-cores">Detecting...</span></div>
+          <div class="spec-row"><span>Browser RAM Hint</span><span id="det-ram">Detecting...</span></div>
+          <div class="spec-row"><span>WebView / Chrome</span><span id="det-wv">Detecting...</span></div>
+
+          <div style="margin-top:14px;border-top:1px solid #334155;padding-top:12px;">
+            <div style="font-size:0.78rem;color:#94a3b8;font-family:var(--mono);margin-bottom:6px;">Select Your Phone Specs for Instant Verdict:</div>
+            <div style="font-size:0.76rem;color:#cbd5e1;margin-top:6px;">RAM:</div>
+            <div class="dc-chip-row" data-group="ram">
+              <button type="button" class="dc-chip" data-val="4">4 GB</button>
+              <button type="button" class="dc-chip active" data-val="6">6 GB</button>
+              <button type="button" class="dc-chip" data-val="8">8 GB+</button>
+            </div>
+            <div style="font-size:0.76rem;color:#cbd5e1;margin-top:10px;">Free Storage:</div>
+            <div class="dc-chip-row" data-group="storage">
+              <button type="button" class="dc-chip" data-val="2">&lt; 3 GB</button>
+              <button type="button" class="dc-chip" data-val="5">5 GB</button>
+              <button type="button" class="dc-chip active" data-val="10">10 GB+</button>
+            </div>
+            <div style="font-size:0.76rem;color:#cbd5e1;margin-top:10px;">CPU Architecture:</div>
+            <div class="dc-chip-row" data-group="arch">
+              <button type="button" class="dc-chip active" data-val="64">64-bit (aarch64)</button>
+              <button type="button" class="dc-chip" data-val="32">32-bit (ARMv7)</button>
+            </div>
+          </div>
+
+          <div id="dc-verdict" class="dc-verdict ok">
+            <strong>✅ Fully Supported (Makhan Mode):</strong> Your device meets the exact v1.43 specs for all 43 languages, heavy compilers (Rust, Go, Java, C++), Pro Browser, and AI Assistant.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:46px 0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Exact v1.43 Hardware &amp; System Requirements</h2>
+          <p>Verified directly against CodeEditor IDE v1.43 (<code>targetSdk 36</code>, <code>aarch64</code> Linux PRoot, and all 43 toolchains).</p>
+        </div>
+        <div class="dc-grid-3">
+          <div class="dc-spec-tile">
+            <div class="dc-spec-top"><span class="dc-icon">🧠</span><span class="dc-tag">REQUIRED</span></div>
+            <div class="dc-val">64-bit ARM (aarch64)</div>
+            <div class="dc-sub">Octa-core <code>arm64-v8a</code> CPU (Snapdragon 680/7xx/8xx, Dimensity, or Helio G85+). 32-bit devices cannot run native Termux toolchains.</div>
+          </div>
+          <div class="dc-spec-tile">
+            <div class="dc-spec-top"><span class="dc-icon">🤖</span><span class="dc-tag dc-tag-blue">TARGET SDK 36</span></div>
+            <div class="dc-val">Android 11 – Android 16</div>
+            <div class="dc-sub">App installs on Android 7.0+ (API 24+), while Android 11–16 ensures smooth Scoped Storage, <code>AndroidKeyStore</code> AES-256 AI keys, and Foreground Service stability.</div>
+          </div>
+          <div class="dc-spec-tile">
+            <div class="dc-spec-top"><span class="dc-icon">🚀</span><span class="dc-tag">ZERO OOM</span></div>
+            <div class="dc-val">6 GB+ RAM (2.5 GB+ Free)</div>
+            <div class="dc-sub">Needed to compile heavy toolchains like Java (OpenJDK 21), Scala (<code>-Xmx256m</code>), Rust, Go, and C++ alongside the multi-tab Browser and AI Assistant.</div>
+          </div>
+          <div class="dc-spec-tile">
+            <div class="dc-spec-top"><span class="dc-icon">💾</span><span class="dc-tag">FAST I/O</span></div>
+            <div class="dc-val">10 GB+ Free UFS Storage</div>
+            <div class="dc-sub">Keep total phone storage under 80% full. Fast UFS 2.1+ storage ensures quick <code>.tar.gz</code> toolchain extraction and zero lag during builds.</div>
+          </div>
+          <div class="dc-spec-tile">
+            <div class="dc-spec-top"><span class="dc-icon">🌐</span><span class="dc-tag dc-tag-blue">PRO BROWSER</span></div>
+            <div class="dc-val">System WebView v110+</div>
+            <div class="dc-sub">Updated Android System WebView keeps multi-tab browsing, <code>:8080</code> Python Live Dev Server preview, and JS DevTools Console fast and crash-free.</div>
+          </div>
+          <div class="dc-spec-tile">
+            <div class="dc-spec-top"><span class="dc-icon">🔋</span><span class="dc-tag dc-tag-amber">IMPORTANT</span></div>
+            <div class="dc-val">Battery: Unrestricted</div>
+            <div class="dc-sub">Set Battery Saver to <strong>No restrictions</strong> on Xiaomi (HyperOS/MIUI), Realme, Vivo, or Oppo so background killer never stops builds or <code>:8080</code> server.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:10px 0 46px;">
+      <div class="wrap">
+        <div class="dc-meter-box">
+          <h3 style="margin-bottom:6px;">📦 Real Toolchain Storage Sizes (Modular On-Demand Install)</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Base APK is only <strong>3.68 MB</strong>. Install only the languages you need — light scripts take a few MBs, while full native compilers take more space:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="dc-size-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">🟢 Lua: 2.2 MB</span>
+            <span class="dc-size-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">🟢 NASM: 3.7 MB</span>
+            <span class="dc-size-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">🟢 Tcl: 5.7 MB</span>
+            <span class="dc-size-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">🟢 AWK: 10.2 MB</span>
+            <span class="dc-size-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">🟢 Python 3.14: 57.8 MB</span>
+            <span class="dc-size-pill" style="background:#dcfce7;color:#166534;border-color:#86efac;">🟢 Deno (TS): 96.2 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 Bun: 128.8 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 Node.js: 197.8 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 PHP: 254.7 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 Java 21: 327.5 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 Zig: 343.9 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 Dart: 404 MB</span>
+            <span class="dc-size-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">🟡 Kotlin: 418.7 MB</span>
+            <span class="dc-size-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🔴 C / C++: 781.8 MB</span>
+            <span class="dc-size-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🔴 Go: 995.9 MB</span>
+            <span class="dc-size-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;">🔴 Rust: 1.48 GB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 0 56px;">
+      <div class="wrap dc-grid-2">
+        <div class="dc-list-card" style="border-top:4px solid var(--green);">
+          <h3>✅ Do This for Smooth ("Makhan") Speed</h3>
+          <ul>
+            <li><span>🟢</span><div><strong>Keep 20%+ Storage Free:</strong> Android flash storage slows down sharply when 90%+ full. Free storage keeps extraction &amp; compilation fast.</div></li>
+            <li><span>🟢</span><div><strong>Set Battery to Unrestricted:</strong> Prevents MIUI / HyperOS / Realme UI from killing long builds or the <code>:8080</code> Localhost Server.</div></li>
+            <li><span>🟢</span><div><strong>Install On-Demand Only:</strong> Only download the compilers you actually code with — saves gigabytes of space.</div></li>
+            <li><span>🟢</span><div><strong>Stable Wi-Fi / 4G / 5G for Setup:</strong> Required once per toolchain download (SHA-256 verified); 100% offline afterward.</div></li>
+          </ul>
+        </div>
+        <div class="dc-list-card" style="border-top:4px solid #ef4444;">
+          <h3>⛔ What to Avoid (Why Lag or Crashes Happen)</h3>
+          <ul>
+            <li><span>🔴</span><div><strong>32-bit Phones (<code>armeabi-v7a</code>):</strong> Not compatible with 64-bit <code>aarch64</code> Termux compiler archives.</div></li>
+            <li><span>🔴</span><div><strong>90%+ Full Internal Storage:</strong> Causes slow <code>.tar.gz</code> extraction, UI stutter, and failed package installs.</div></li>
+            <li><span>🔴</span><div><strong>Heavy Games/Apps in Background:</strong> Leaves low free RAM, causing Android's OOM Killer to force-close <code>Rust</code>, <code>Go</code>, <code>Java</code>, or <code>Scala</code> builds.</div></li>
+            <li><span>🔴</span><div><strong>Strict Battery Optimization ON:</strong> Interrupts downloads and kills the terminal/server mid-execution.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>CodeEditor IDE - Mobile Coding</h4>
+          <p style="color:#94a3b8;font-size:0.86rem;line-height:1.6;">
+            Open-source mobile IDE for Android (<code>aarch64</code>) powered by an embedded Linux environment and Termux-derived toolchains, supporting 43 programming languages in v1.43 with zero root required.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#preview">v1.42 Pro UI</a></li>
+            <li><a href="index.html#languages">43 Languages</a></li>
+            <li><a href="device-check.html">Check My Device</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Open Source &amp; Support</h4>
+          <ul>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE" target="_blank">Source Code (GitHub)</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/LICENSE" target="_blank">GPL-3.0 License</a> &bull; <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/CHANGELOG.md" target="_blank">Releases</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/THIRD_PARTY_NOTICES.md" target="_blank">Notices</a> &bull; <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/SECURITY.md" target="_blank">Security</a> &bull; <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/SUPPORT.md" target="_blank">Support</a></li>
+            <li><a href="https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor" target="_blank">Indus Appstore</a> &bull; <a href="about.html">About Developer</a></li>
+            <li><a href="mailto:codeeditor.mobile.ide@gmail.com">codeeditor.mobile.ide@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        © 2026 CodeEditor IDE - Mobile Coding • Open Source Project
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = { ram: 6, storage: 10, arch: 64 };
+      const osEl = document.getElementById('det-os');
+      const coresEl = document.getElementById('det-cores');
+      const ramEl = document.getElementById('det-ram');
+      const wvEl = document.getElementById('det-wv');
+      const verdictEl = document.getElementById('dc-verdict');
+
+      function detectDevice() {
+        const ua = navigator.userAgent || '';
+        const androidMatch = ua.match(/Android\s([\d.]+)/i);
+        osEl.textContent = androidMatch ? 'Android ' + androidMatch[1] : (navigator.platform || 'Desktop / Non-Android');
+        coresEl.textContent = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' logical cores' : 'Unavailable';
+        ramEl.textContent = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' GB+ (Browser Hint)' : 'Select below';
+        const chromeMatch = ua.match(/Chrome\/([\d.]+)/i);
+        wvEl.textContent = chromeMatch ? 'Chromium v' + chromeMatch[1] : 'Modern Browser';
+
+        if (navigator.deviceMemory) {
+          const dm = Number(navigator.deviceMemory);
+          const pick = dm >= 8 ? '8' : (dm >= 6 ? '6' : '4');
+          selectChip('ram', pick);
+        }
+        renderVerdict();
+      }
+
+      function selectChip(group, val) {
+        state[group] = Number(val);
+        document.querySelectorAll('.dc-chip-row[data-group="' + group + '"] .dc-chip').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-val') === String(val));
+        });
+      }
+
+      function renderVerdict() {
+        if (state.arch === 32) {
+          verdictEl.className = 'dc-verdict bad';
+          verdictEl.innerHTML = '<strong>⛔ Not Supported (32-bit CPU):</strong> CodeEditor IDE v1.43 requires a <strong>64-bit ARM (aarch64)</strong> processor to run native Linux toolchains.';
+          return;
+        }
+        if (state.ram >= 6 && state.storage >= 10) {
+          verdictEl.className = 'dc-verdict ok';
+          verdictEl.innerHTML = '<strong>✅ Fully Supported (Makhan Mode):</strong> Your device meets the exact v1.43 specs for all 43 languages, heavy compilers (Rust, Go, Java, C++), Pro Browser, and AI Assistant.';
+        } else if (state.storage < 3) {
+          verdictEl.className = 'dc-verdict warn';
+          verdictEl.innerHTML = '<strong>⚠️ Low Storage Warning (&lt;3 GB Free):</strong> Light languages (Python, Lua, JS) will work, but heavy compilers (Go, Rust, C++) need more free space and may lag when storage is 90%+ full.';
+        } else {
+          verdictEl.className = 'dc-verdict warn';
+          verdictEl.innerHTML = '<strong>🟡 Light &amp; Medium Languages Supported:</strong> Python, Lua, Deno, Node.js, and PHP will run well. Close background apps before compiling heavy Rust, Go, Java, or Scala projects.';
+        }
+      }
+
+      document.querySelectorAll('.dc-chip-row .dc-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const group = btn.parentElement.getAttribute('data-group');
+          selectChip(group, btn.getAttribute('data-val'));
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-scan-device').addEventListener('click', detectDevice);
+      detectDevice();
+    })();
+  </script>
+</body>
+</html>
