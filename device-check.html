@@ -72,7 +72,7 @@
 
   <div class="ticker">
     <marquee behavior="scroll" direction="left" scrollamount="5">
-      CodeEditor IDE v1.43 Device Compatibility Checker • 64-bit ARM (aarch64) • 43 Offline Languages • Pro Browser :8080 • BYOK AI Assistant
+      CodeEditor IDE v1.43.1 Device Compatibility Checker • 64-bit ARM (aarch64) • 43 Offline Languages • Pro Browser :8080 • BYOK AI Assistant
     </marquee>
   </div>
 
@@ -101,7 +101,7 @@
       <div class="wrap dc-grid-2" style="align-items:center;">
         <div>
           <div class="pill"><span class="pill-dot"></span> v1.43 COMPATIBILITY &amp; PERFORMANCE CHECK</div>
-          <h1>Check Your Device for Smooth v1.43 Coding</h1>
+          <h1>Check Your Device for Smooth v1.43.1 Coding</h1>
           <p style="color:var(--muted);font-size:1rem;margin-bottom:20px;max-width:580px;">
             Verify if your Android phone is ready to run <strong>CodeEditor IDE v1.43</strong> (43 native Linux compilers, PRoot terminal, <code>:8080</code> Pro Browser &amp; BYOK AI Assistant) smoothly without lag or crashes.
           </p>
@@ -154,8 +154,8 @@
     <section style="padding:46px 0;">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Exact v1.43 Hardware &amp; System Requirements</h2>
-          <p>Verified directly against CodeEditor IDE v1.43 (<code>targetSdk 36</code>, <code>aarch64</code> Linux PRoot, and all 43 toolchains).</p>
+          <h2>Exact v1.43.1 Hardware &amp; System Requirements</h2>
+          <p>Verified directly against CodeEditor IDE v1.43.1 (<code>targetSdk 36</code>, <code>aarch64</code> Linux PRoot, and all 43 toolchains).</p>
         </div>
         <div class="dc-grid-3">
           <div class="dc-spec-tile">
@@ -315,12 +315,12 @@
       function renderVerdict() {
         if (state.arch === 32) {
           verdictEl.className = 'dc-verdict bad';
-          verdictEl.innerHTML = '<strong>⛔ Not Supported (32-bit CPU):</strong> CodeEditor IDE v1.43 requires a <strong>64-bit ARM (aarch64)</strong> processor to run native Linux toolchains.';
+          verdictEl.innerHTML = '<strong>⛔ Not Supported (32-bit CPU):</strong> CodeEditor IDE v1.43.1 requires a <strong>64-bit ARM (aarch64)</strong> processor to run native Linux toolchains.';
           return;
         }
         if (state.ram >= 6 && state.storage >= 10) {
           verdictEl.className = 'dc-verdict ok';
-          verdictEl.innerHTML = '<strong>✅ Fully Supported (Makhan Mode):</strong> Your device meets the exact v1.43 specs for all 43 languages, heavy compilers (Rust, Go, Java, C++), Pro Browser, and AI Assistant.';
+          verdictEl.innerHTML = '<strong>✅ Fully Supported (Makhan Mode):</strong> Your device meets the exact v1.43.1 specs for all 43 languages, heavy compilers (Rust, Go, Java, C++), Pro Browser, and AI Assistant.';
         } else if (state.storage < 3) {
           verdictEl.className = 'dc-verdict warn';
           verdictEl.innerHTML = '<strong>⚠️ Low Storage Warning (&lt;3 GB Free):</strong> Light languages (Python, Lua, JS) will work, but heavy compilers (Go, Rust, C++) need more free space and may lag when storage is 90%+ full.';
