@@ -1,90 +1,175 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. Mobile navigation drawer
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-drawer");
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 2. Interactive hero phone screenshot switcher (tabs + prev/next arrows + keyboard)
+  const stageImg = document.getElementById("stage-img");
+  const stageScreen = document.getElementById("stage-screen");
+  const stageTitle = document.getElementById("stage-title");
+  const stageMeta = document.getElementById("stage-meta");
+  const stageTabs = Array.from(document.querySelectorAll(".stage-tab"));
+  const stagePrev = document.getElementById("stage-prev");
+  const stageNext = document.getElementById("stage-next");
+
+  if (stageImg && stageTabs.length > 0) {
+    let activeIdx = Math.max(0, stageTabs.findIndex((t) => t.getAttribute("aria-selected") === "true"));
+
+    function activateStage(index) {
+      activeIdx = (index + stageTabs.length) % stageTabs.length;
+      const tab = stageTabs[activeIdx];
+      const src = tab.getAttribute("data-src");
+      const alt = tab.getAttribute("data-alt") || "";
+      const title = tab.getAttribute("data-title") || "";
+      const meta = tab.getAttribute("data-meta") || "";
+      if (!src) return;
+
+      stageTabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === activeIdx)));
+
+      if (stageScreen) stageScreen.classList.add("is-switching");
+      window.setTimeout(() => {
+        stageImg.src = src;
+        stageImg.alt = alt;
+        if (stageTitle) stageTitle.textContent = title;
+        if (stageMeta) stageMeta.textContent = meta;
+        if (stageScreen) stageScreen.classList.remove("is-switching");
+      }, 110);
+    }
+
+    stageTabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateStage(idx));
+    });
+
+    if (stagePrev) stagePrev.addEventListener("click", () => activateStage(activeIdx - 1));
+    if (stageNext) stageNext.addEventListener("click", () => activateStage(activeIdx + 1));
+
+    if (stageScreen) {
+      stageScreen.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); activateStage(activeIdx - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); activateStage(activeIdx + 1); }
+      });
+    }
+  }
+
+  // 3. Lightbox modal for phone preview zoom
   const modal = document.getElementById("lightbox");
   const modalImg = document.getElementById("lightbox-img");
+  const modalCaption = document.getElementById("lightbox-caption");
+  const modalClose = document.getElementById("lightbox-close");
 
-  if (modal && modalImg) {
-    document.querySelectorAll(".shot img").forEach((img) => {
-      img.addEventListener("click", () => {
-        modalImg.src = img.src;
-        modal.classList.add("open");
+  function openLightbox(src, alt) {
+    if (!modal || !modalImg || !src) return;
+    modalImg.src = src;
+    modalImg.alt = alt || "CodeEditor IDE screenshot";
+    if (modalCaption) modalCaption.textContent = alt || "";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!modal) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (stageScreen && stageImg) {
+    stageScreen.addEventListener("click", () => openLightbox(stageImg.src, stageImg.alt));
+    stageScreen.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(stageImg.src, stageImg.alt);
+      }
+    });
+  }
+
+  if (modalClose) modalClose.addEventListener("click", closeLightbox);
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeLightbox();
+    });
+  }
+
+  // 4. Copy SHA-256 button
+  const copyBtn = document.getElementById("copy-sha-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const hash = copyBtn.getAttribute("data-hash") || "";
+      if (!hash) return;
+      try {
+        await navigator.clipboard.writeText(hash);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = hash;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copyBtn.textContent = "Copied";
+      copyBtn.classList.add("copied");
+      window.setTimeout(() => {
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.remove("copied");
+      }, 1800);
+    });
+  }
+
+  // 5. Filter & search language table
+  const filterTabs = document.querySelectorAll(".filter-tab");
+  const searchInput = document.getElementById("lang-search");
+  const langRows = document.querySelectorAll("#lang-tbody tr");
+  const emptyMsg = document.getElementById("lang-empty");
+
+  if (langRows.length > 0) {
+    let activeFilter = "all";
+
+    function applyLangFilters() {
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      langRows.forEach((row) => {
+        const group = row.getAttribute("data-group") || "all";
+        const text = row.textContent.toLowerCase();
+        const matchesFilter = activeFilter === "all" || group === activeFilter;
+        const matchesQuery = !query || text.includes(query);
+        const show = matchesFilter && matchesQuery;
+        row.style.display = show ? "" : "none";
+        if (show) visibleCount++;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    filterTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-filter") || "all";
+        filterTabs.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        applyLangFilters();
       });
     });
 
-    modal.addEventListener("click", () => {
-      modal.classList.remove("open");
-    });
-  }
-
-  /**
-   * Smart Self-Adapting Runtime Layout Engine:
-   * Automatically measures real DOM container widths, paddings, and gaps
-   * across any desktop/tablet/mobile viewport or zoom level so elements
-   * never wrap awkwardly, stretch unequally, or overflow horizontally.
-   */
-  function applySmartRuntimeLayout() {
-    const vw = document.documentElement.clientWidth || window.innerWidth;
-    const root = document.documentElement;
-
-    // 1. Auto-tune container max-width for the current screen size
-    let wrapMax;
-    if (vw >= 1600) {
-      wrapMax = Math.min(1360, vw - 80);
-    } else if (vw >= 1280) {
-      wrapMax = Math.min(1240, vw - 56);
-    } else if (vw >= 920) {
-      wrapMax = Math.max(860, vw - 44);
-    } else {
-      wrapMax = vw;
+    if (searchInput) {
+      searchInput.addEventListener("input", applyLangFilters);
     }
-
-    if (vw >= 920) {
-      root.style.setProperty("--wrap-max", wrapMax + "px");
-    } else {
-      root.style.removeProperty("--wrap-max");
-    }
-
-    // 2. Measure real .shots container inner width & gaps at runtime
-    const shotsEl = document.querySelector(".shots");
-    const cards = document.querySelectorAll(".shot");
-    if (shotsEl && cards.length > 0) {
-      const cs = getComputedStyle(shotsEl);
-      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      const borderX = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-      const gap = parseFloat(cs.columnGap || cs.gap) || 16;
-      const innerW = Math.max(240, shotsEl.clientWidth - padX - borderX);
-
-      let cols;
-      if (vw >= 1160) {
-        cols = Math.min(5, cards.length); // All 5 cards in 1 balanced row on desktop
-      } else if (vw >= 781) {
-        cols = 3; // Balanced 3+2 grid on small laptops/tablets
-      } else {
-        cols = 2; // Balanced 2-column grid on mobile
-      }
-
-      const rawCardW = Math.floor((innerW - gap * (cols - 1) - 4) / cols);
-      const cardW = vw <= 780 ? Math.max(128, rawCardW) : Math.max(168, Math.min(230, rawCardW));
-      root.style.setProperty("--shot-w", cardW + "px");
-    }
-
-    // 3. Runtime horizontal-overflow self-healing guard
-    if (document.documentElement.scrollWidth > window.innerWidth && vw >= 920) {
-      const safeMax = Math.max(760, window.innerWidth - 36);
-      root.style.setProperty("--wrap-max", safeMax + "px");
-    }
-  }
-
-  let rafId = 0;
-  function scheduleLayout() {
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(applySmartRuntimeLayout);
-  }
-
-  applySmartRuntimeLayout();
-  window.addEventListener("resize", scheduleLayout);
-  window.addEventListener("orientationchange", scheduleLayout);
-  if (typeof ResizeObserver !== "undefined") {
-    const ro = new ResizeObserver(scheduleLayout);
-    ro.observe(document.documentElement);
   }
 });
