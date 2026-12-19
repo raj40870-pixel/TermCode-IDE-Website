@@ -309,13 +309,16 @@ header {
   background: linear-gradient(90deg, #f5f3ff 0%, #eef2ff 50%, #eff6ff 100%);
   border-top: 1px solid var(--border);
   color: var(--ink-strong);
+  -webkit-overflow-scrolling: touch;
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-ltr 34s linear infinite;
+  animation: marquee-ltr 28s linear infinite;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .marquee-bar:hover .marquee-track {
@@ -345,11 +348,11 @@ header {
 }
 
 @keyframes marquee-ltr {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
+  0% {
     transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
