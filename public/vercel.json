@@ -1,9 +1,0 @@
-{
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "destination": "https://termcode-ide-website.pages.dev/$1",
-      "statusCode": 301
-    }
-  ]
-}

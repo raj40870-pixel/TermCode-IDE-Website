@@ -1,9 +1,9 @@
-﻿{
-  "version": 2,
-  "builds": [
-    { "src": "server.js", "use": "@vercel/node" }
-  ],
-  "routes": [
-    { "src": "/(.*)", "dest": "server.js" }
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://termcode-ide-website.pages.dev/$1",
+      "statusCode": 301
+    }
   ]
 }

@@ -1,6 +1,0 @@
-{
-  "name": "CodeEditor IDE - Mobile Coding",
-  "description": "Official static website for CodeEditor IDE - Mobile Coding with offline Linux environment, 43 languages, 6-tab AI UI, Git/GitHub support, and device compatibility checker.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
