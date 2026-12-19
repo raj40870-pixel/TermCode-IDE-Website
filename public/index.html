@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeEditor IDE - Mobile Coding</title>
+  <meta name="description" content="Official website for CodeEditor IDE - Mobile Coding. Open-source Android IDE powered by an embedded aarch64 Linux environment with 43 offline languages." />
+  <link rel="canonical" href="https://termcode-ide-website.pages.dev/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://termcode-ide-website.pages.dev/sitemap.xml" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=34" />
+</head>
+<body class="has-mobile-dl has-marquee">
+
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="CodeEditor IDE - Mobile Coding logo" referrerpolicy="no-referrer" />
+        <span class="brand-text">CodeEditor IDE<small>MOBILE CODING</small></span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#preview">Preview</a></li>
+          <li><a href="#languages">Languages</a></li>
+          <li><a href="device-check.html">Device Check</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta-group">
+        <a href="#download" class="btn btn-primary btn-sm">Download App</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Left-to-Right Announcement Marquee (pinned inside fixed header) -->
+    <div class="marquee-bar" role="region" aria-label="Latest app updates">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span><strong>CodeEditor IDE - Mobile Coding</strong></span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span><strong>v1.42 Live</strong> on Indus Appstore</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span><strong>v1.43 &amp; v1.43.1</strong> Available on GitHub Releases (Under Indus Review)</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span><strong>43 Offline Languages</strong> on Android</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Zero Root <strong>aarch64 Linux</strong> Environment</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span><strong>BYOK AI Assistant</strong> (AES-256-GCM Encrypted)</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Built-in <strong>:8080 Pro Browser</strong> &amp; DevTools</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+          <span>Free &amp; Open Source (<strong>GPL-3.0</strong>)</span>
+          <span class="marquee-sep" aria-hidden="true">·</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span><strong>CodeEditor IDE - Mobile Coding</strong></span>
+          <span class="marquee-sep">·</span>
+          <span><strong>v1.42 Live</strong> on Indus Appstore</span>
+          <span class="marquee-sep">·</span>
+          <span><strong>v1.43 &amp; v1.43.1</strong> Available on GitHub Releases (Under Indus Review)</span>
+          <span class="marquee-sep">·</span>
+          <span><strong>43 Offline Languages</strong> on Android</span>
+          <span class="marquee-sep">·</span>
+          <span>Zero Root <strong>aarch64 Linux</strong> Environment</span>
+          <span class="marquee-sep">·</span>
+          <span><strong>BYOK AI Assistant</strong> (AES-256-GCM Encrypted)</span>
+          <span class="marquee-sep">·</span>
+          <span>Built-in <strong>:8080 Pro Browser</strong> &amp; DevTools</span>
+          <span class="marquee-sep">·</span>
+          <span>Free &amp; Open Source (<strong>GPL-3.0</strong>)</span>
+          <span class="marquee-sep">·</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#features">Features</a>
+      <a href="#preview">Preview</a>
+      <a href="#languages">Languages</a>
+      <a href="device-check.html">Device Check</a>
+      <a href="#download">Download App</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="release-line">
+            <strong>v1.42 live</strong>
+            <span aria-hidden="true">·</span>
+            <span>v1.43.1 submitted to Indus Appstore</span>
+            <span aria-hidden="true">·</span>
+            <span>GPL-3.0 open source</span>
+          </p>
+
+          <h1>CodeEditor IDE - Mobile Coding</h1>
+
+          <p class="hero-lead">
+            An embedded <code>aarch64</code> Linux IDE with zero root required. Write and run
+            <strong>30 verified languages offline in v1.42</strong> (live on Indus Appstore &amp; QR) and
+            <strong>43 languages in v1.43.1</strong> (live on GitHub Releases, submitted to Indus Appstore).
+          </p>
+
+          <div class="cta-row">
+            <a href="https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download on Indus Appstore
+            </a>
+            <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/releases/tag/apk" target="_blank" rel="noopener noreferrer" class="btn btn-lg">
+              GitHub Releases (v1.43.1)
+            </a>
+          </div>
+
+          <div class="hero-secondary-links">
+            <a href="device-check.html" class="text-link">
+              Check My Device
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-facts">
+            <div class="hero-fact"><strong>aarch64</strong> · Zero root</div>
+            <div class="hero-fact"><strong>43</strong> languages (v1.43.1)</div>
+            <div class="hero-fact"><strong>3.39 MB</strong> base installer (v1.43.1)</div>
+            <div class="hero-fact"><strong>app.code.editor</strong></div>
+          </div>
+        </div>
+
+        <!-- Interactive Real Device Preview -->
+        <div class="phone-stage">
+          <div class="phone-rig">
+            <button type="button" id="stage-prev" class="stage-arrow" aria-label="Previous screenshot">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="phone-frame">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div id="stage-screen" class="phone-screen" role="button" tabindex="0" aria-label="Zoom app screenshot">
+                <img id="stage-img" src="assets/images/v143-ai-chat.jpg" alt="CodeEditor IDE v1.43.1 AI Coding Assistant with 6-tab bottom bar" referrerpolicy="no-referrer" />
+              </div>
+              <div class="phone-caption">
+                <span id="stage-title">AI Assistant</span>
+                <span id="stage-meta">v1.43.1 · 6-tab UI</span>
+              </div>
+            </div>
+            <button type="button" id="stage-next" class="stage-arrow" aria-label="Next screenshot">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="stage-tabs" role="tablist" aria-label="App interface tabs">
+            <button type="button" class="stage-tab" role="tab" aria-selected="true"
+              data-src="assets/images/v143-ai-chat.jpg"
+              data-alt="CodeEditor IDE v1.43.1 AI Coding Assistant with 6-tab bottom bar"
+              data-title="AI Assistant"
+              data-meta="v1.43.1 · 6-tab UI">AI</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v143-editor-java.jpg"
+              data-alt="CodeEditor IDE v1.43.1 Java Code Editor with AI tab"
+              data-title="Code Editor"
+              data-meta="Java · 6-tab UI">Editor</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v143-terminal-cpp.jpg"
+              data-alt="CodeEditor IDE v1.43.1 Linux Terminal compiling C++ with 43 LANGS"
+              data-title="Linux Terminal"
+              data-meta="43 LANGS · C++ Run">Terminal</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v143-python-installing.jpg"
+              data-alt="CodeEditor IDE v1.43.1 Installing Python 3.14 Runtime"
+              data-title="Python 3.14 Setup"
+              data-meta="On-demand · 71%">Runtime</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v143-explorer.jpg"
+              data-alt="CodeEditor IDE v1.43.1 Project Explorer with AI tab"
+              data-title="Project Explorer"
+              data-meta="Multi-file tree">Explorer</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v143-linux-ready.jpg"
+              data-alt="CodeEditor IDE v1.43.1 Embedded Linux Environment ready dialog"
+              data-title="Linux Ready"
+              data-meta="Embedded aarch64">Linux</button>
+          </div>
+          <span class="stage-hint">Tap screen to zoom · Switch tabs to view all 6 screens</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Official Distribution Hub -->
+    <section id="download" class="section section-alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Official distribution</div>
+          <h2>Install verified releases</h2>
+          <p>Install the live verified <strong>v1.42</strong> release from Indus Appstore or scan the QR code below. Newer builds (<strong>v1.43.1</strong>) are available on GitHub Releases while store review completes — direct APK downloads are not served from this site.</p>
+        </div>
+
+        <div class="dist-shell">
+          <div>
+            <div class="channel-list">
+              <div class="channel-row">
+                <div class="channel-info">
+                  <h3>Indus Appstore</h3>
+                  <div class="channel-meta">v1.42 Live · v1.43.1 Submitted (Under Review)</div>
+                  <p class="channel-desc">Recommended for one-tap install and automatic updates on Android in India.</p>
+                </div>
+                <a href="https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Install App</a>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-info">
+                  <h3>GitHub Releases</h3>
+                  <div class="channel-meta">v1.43 &amp; v1.43.1 Available · Under Indus Review</div>
+                  <p class="channel-desc">v1.43.1 is not live on Indus Appstore yet. Visit GitHub Releases to check the release notes or get the build directly from GitHub yourself.</p>
+                </div>
+                <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/releases/tag/apk" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open Releases</a>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-info">
+                  <h3>Source Code &amp; Security</h3>
+                  <div class="channel-meta neutral">GNU GPL v3.0 · Package app.code.editor</div>
+                  <p class="channel-desc">Inspect the full source code, changelog, third-party notices, and security policy on GitHub.</p>
+                </div>
+                <a href="https://github.com/raj40870-pixel/CodeEditor-IDE" target="_blank" rel="noopener noreferrer" class="btn btn-sm">View Source</a>
+              </div>
+            </div>
+
+            <div class="hash-bar">
+              <span class="hash-text" title="782B00DA7EE97AA3FE77963FB9CF3EF1E4255BD3D3FC434D0C0E3068465C59E2">
+                v1.43.1 SHA-256: 782B00DA7EE97AA3FE77963FB9CF3EF1E4255BD3D3FC434D0C0E3068465C59E2
+              </span>
+              <button type="button" id="copy-sha-btn" class="copy-btn" data-hash="782B00DA7EE97AA3FE77963FB9CF3EF1E4255BD3D3FC434D0C0E3068465C59E2">Copy</button>
+            </div>
+          </div>
+
+          <aside class="qr-panel">
+            <div class="qr-box">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.phonepeappstore.com%2Fapps%2Feducation%2Fcode-editor%2Fapp.code.editor%2F%3Fpage%3Ddetails%26id%3Dapp.code.editor"
+                alt="QR code to install CodeEditor IDE v1.42 live from Indus Appstore"
+                width="150"
+                height="150"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-family:var(--mono);font-size:0.75rem;color:var(--muted);padding:12px;&quot;>Use the Indus Appstore button to install live v1.42.</span>';"
+              />
+            </div>
+            <div>
+              <h4>Scan to install v1.42 (Live)</h4>
+              <p>Point your Android camera at the code to open the live Indus Appstore listing and install CodeEditor IDE safely.</p>
+              <a href="https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Indus Appstore</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Asymmetric Capabilities Bento Grid -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Core capabilities</div>
+          <h2>Key features in v1.43 &amp; v1.43.1</h2>
+          <p>Run real native compilers locally instead of relying on slow cloud sandboxes.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">01</div>
+              <h3>43 Languages</h3>
+              <p>Native <code>aarch64</code> Linux compilers, zero root.</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">02</div>
+              <h3>BYOK AI</h3>
+              <p>Encrypted <code>AES-256-GCM</code> keys, voice &amp; files.</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">03</div>
+              <h3>:8080 Browser</h3>
+              <p>Multi-tab dev server &amp; live console.</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">04</div>
+              <h3>Linux Terminal</h3>
+              <p>Real bash shell with <code>stdin</code> &amp; <code>stderr</code>.</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">05</div>
+              <h3>Toolchains</h3>
+              <p>On-demand HTTPS with <strong>SHA-256</strong> checks.</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">06</div>
+              <h3>Editor &amp; Git</h3>
+              <p>Syntax tabs &amp; GitHub PAT push/pull.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; text-align: right;">
+          <a href="device-check.html" class="text-link">
+            Check Device Compatibility
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="notice-row" style="margin-top: 24px;">
+          <div class="notice-item notice-warn">
+            <strong>JVM Dependency (Kotlin &amp; Groovy)</strong>
+            <code>Main.kt</code> and <code>Main.groovy</code> require <strong>Java (OpenJDK 21)</strong> to be installed first from the compiler menu.
+          </div>
+          <div class="notice-item notice-danger">
+            <strong>Do not clear app storage</strong>
+            Never tap <em>Clear Data / Clear Storage</em> in Android Settings after installing compilers. All offline Linux toolchains are stored in private app storage.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Walkthrough Video & Setup Steps (screenshots accessible on Hero mobile screen) -->
+    <section id="preview" class="section section-alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Product walkthrough</div>
+          <h2>See CodeEditor IDE v1.43.1 running on Android</h2>
+          <p>Watch the real app demo and follow three quick steps to start coding offline. All 6 interface screenshots can be inspected right on the interactive mobile screen above.</p>
+        </div>
+
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/5iRgVzlrPes?rel=0"
+            title="CodeEditor IDE — Mobile Coding App Demo"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">Step 01</div>
+            <h3>Install Linux Environment</h3>
+            <p>Open the 3-dot menu, tap <strong>Install Linux Environment</strong>, and wait once for setup to finish. This enables the embedded shell and offline compilers.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Step 02</div>
+            <h3>Run Any Supported Language</h3>
+            <p>Create a file such as <code>main.cpp</code>, <code>main.py</code>, or <code>main.java</code> and tap <strong>Run</strong>. Its toolchain downloads once and runs offline afterward.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Step 03</div>
+            <h3>Preview Web Apps Live</h3>
+            <p>Create <code>index.html</code> in Explorer and tap <strong>Run</strong> to start the local <code>localhost:8080</code> server inside the built-in DevTools browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Searchable & Filterable Language Matrix -->
+    <section id="languages" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Language support</div>
+          <h2>43 offline compilers on Android</h2>
+          <p>30 languages are verified live in v1.42 (Indus Appstore) and 13 additional languages ship in v1.43.1 (live on GitHub Releases &amp; Indus Appstore review).</p>
+        </div>
+
+        <div class="lang-controls">
+          <div class="filter-tabs" role="group" aria-label="Filter languages by release">
+            <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All (43)</button>
+            <button type="button" class="filter-tab" data-filter="v142" aria-pressed="false">Live v1.42 (30)</button>
+            <button type="button" class="filter-tab" data-filter="v143" aria-pressed="false">v1.43.1 Review (13)</button>
+          </div>
+          <input type="search" id="lang-search" class="lang-search" placeholder="Search language (e.g. Rust, Swift, Python)..." aria-label="Search supported programming languages" />
+        </div>
+
+        <div class="table-scroll">
+          <table class="lang-table">
+            <thead>
+              <tr>
+                <th>Release</th>
+                <th>Category</th>
+                <th>Languages</th>
+              </tr>
+            </thead>
+            <tbody id="lang-tbody">
+              <tr data-group="v142">
+                <td><span class="lang-status">Live v1.42</span></td>
+                <td class="lang-cat">Core &amp; Systems</td>
+                <td class="lang-names">C, C++, Rust, Go, C# (Mono), Bash / Shell</td>
+              </tr>
+              <tr data-group="v142">
+                <td><span class="lang-status">Live v1.42</span></td>
+                <td class="lang-cat">JVM, Web &amp; Scripting</td>
+                <td class="lang-names">Java (OpenJDK 21), Kotlin, Python 3.14, Node.js, TypeScript, PHP, Ruby, Lua, HTML/CSS</td>
+              </tr>
+              <tr data-group="v142">
+                <td><span class="lang-status">Live v1.42 (Appstore)</span></td>
+                <td class="lang-cat">Systems &amp; Mobile</td>
+                <td class="lang-names">Dart, Zig, Nim, Crystal, Groovy, Fortran, NASM Assembly</td>
+              </tr>
+              <tr data-group="v142">
+                <td><span class="lang-status">Live v1.42 (Appstore)</span></td>
+                <td class="lang-cat">Scripting &amp; Functional</td>
+                <td class="lang-names">Deno, Bun, Elixir, Erlang, Racket, Prolog, Perl, Tcl, AWK</td>
+              </tr>
+              <tr data-group="v143">
+                <td><span class="lang-status review">v1.43.1 (GitHub · Review)</span></td>
+                <td class="lang-cat">Scientific</td>
+                <td class="lang-names">GNU Octave</td>
+              </tr>
+              <tr data-group="v143">
+                <td><span class="lang-status review">v1.43.1 (GitHub · Review)</span></td>
+                <td class="lang-cat">Modern &amp; JVM</td>
+                <td class="lang-names">Swift, D (LDC), Scala, Gleam, Vala</td>
+              </tr>
+              <tr data-group="v143">
+                <td><span class="lang-status review">v1.43.1 (GitHub · Review)</span></td>
+                <td class="lang-cat">Classic &amp; Shells</td>
+                <td class="lang-names">COBOL (GnuCOBOL), Scheme (Guile), Common Lisp (SBCL), Forth (Gforth), PowerShell, Zsh, Fish</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="lang-empty" class="lang-empty" style="display: none;">No matching language found. Try another keyword or switch the release filter.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bottom Conversion CTA Band -->
+    <section class="cta-band">
+      <div class="wrap cta-band-inner">
+        <div>
+          <h2>Ready to code offline on Android?</h2>
+          <p>Install v1.42 from Indus Appstore today, or grab v1.43.1 directly from GitHub Releases while store review completes.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a href="https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Download on Indus Appstore</a>
+          <a href="device-check.html" class="btn btn-ghost-dark btn-lg">Check My Device</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <a href="index.html" class="foot-brand">
+            <img src="assets/images/logo.png" alt="CodeEditor IDE - Mobile Coding" referrerpolicy="no-referrer" />
+            <span>CodeEditor IDE - Mobile Coding</span>
+          </a>
+          <p style="max-width: 40ch; line-height: 1.65;">
+            Open-source mobile IDE for Android (<code>aarch64</code>) powered by an embedded Linux environment and Termux-derived toolchains. Built for offline coding with zero root required.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#preview">Walkthrough &amp; Preview</a></li>
+            <li><a href="#languages">43 Languages</a></li>
+            <li><a href="device-check.html">Check My Device</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Open Source &amp; Support</h4>
+          <ul>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE" target="_blank" rel="noopener noreferrer">Source Code (GitHub)</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog &amp; Releases</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a> · <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/SUPPORT.md" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="about.html">About Developer</a></li>
+            <li><a href="mailto:codeeditor.mobile.ide@gmail.com">codeeditor.mobile.ide@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 CodeEditor IDE - Mobile Coding</span>
+        <span>Open Source · GNU GPL v3.0 · Package app.code.editor</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Download Bar (52px) -->
+  <div class="mobile-dl-bar">
+    <div class="mobile-dl-meta">
+      <img src="assets/images/logo.png" alt="" referrerpolicy="no-referrer" />
+      CodeEditor IDE <span>· v1.42 live</span>
+    </div>
+    <a href="#download" class="btn btn-primary btn-sm">Get App</a>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="modal-inner">
+      <button type="button" id="lightbox-close" class="modal-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="Preview" referrerpolicy="no-referrer" />
+      <div id="lightbox-caption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=25"></script>
+</body>
+</html>
