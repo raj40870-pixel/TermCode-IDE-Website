@@ -276,65 +276,71 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker">Core capabilities</div>
+          <h2>Key features in v1.43 &amp; v1.43.1</h2>
           <p>Run real native compilers locally instead of relying on slow cloud sandboxes.</p>
         </div>
 
         <div class="bento-grid">
-          <div class="bento-card bento-span-2 bento-featured">
+          <div class="bento-card">
             <div>
-              <div class="bento-num">01. Embedded Linux &amp; Offline Compilers</div>
-              <h3>43 native toolchains on aarch64</h3>
-              <p>Install each compiler once with SHA-256 verification and run completely offline afterward inside private app storage. Zero root access and no cloud queue limits.</p>
-            </div>
-            <div class="lang-preview-line">
-              <span>C / C++</span>
-              <span>Rust</span>
-              <span>Go</span>
-              <span>Java 21</span>
-              <span>Python 3.14</span>
-              <span>Node.js</span>
-              <span>TypeScript</span>
-              <span>Swift</span>
-              <span>Dart</span>
-              <span>+34 more</span>
+              <div class="bento-num">01</div>
+              <h3>43 Languages</h3>
+              <p>Native <code>aarch64</code> Linux compilers, zero root.</p>
             </div>
           </div>
 
           <div class="bento-card">
             <div>
-              <div class="bento-num">02. BYOK AI Assistant</div>
-              <h3>Your keys, encrypted locally</h3>
-              <p>Connect Gemini, OpenAI, Groq, or OpenRouter using encrypted AndroidKeyStore storage with voice input, Image/PDF/PPTX attachments, and workspace tools.</p>
+              <div class="bento-num">02</div>
+              <h3>BYOK AI</h3>
+              <p>Encrypted <code>AES-256-GCM</code> keys, voice &amp; files.</p>
             </div>
           </div>
 
           <div class="bento-card">
             <div>
-              <div class="bento-num">03. Local Dev Server</div>
-              <h3>Built-in :8080 Browser &amp; DevTools</h3>
-              <p>Preview HTML, CSS, and JS projects directly inside a multi-tab developer browser running on <code>localhost:8080</code> with live console inspection.</p>
+              <div class="bento-num">03</div>
+              <h3>:8080 Browser</h3>
+              <p>Multi-tab dev server &amp; live console.</p>
             </div>
           </div>
 
-          <div class="bento-card bento-span-2 bento-accent-num">
+          <div class="bento-card">
             <div>
-              <div class="bento-num">04. Terminal &amp; Git Workflow</div>
-              <h3>Full shell access, Git &amp; GitHub</h3>
-              <p>Switch seamlessly between the code editor, aarch64 Termux-derived terminal, multi-file explorer, and GitHub Personal Access Token push/pull interface.</p>
+              <div class="bento-num">04</div>
+              <h3>Linux Terminal</h3>
+              <p>Real bash shell with <code>stdin</code> &amp; <code>stderr</code>.</p>
             </div>
-            <div style="margin-top: 22px;">
-              <a href="device-check.html" class="text-link">
-                Check Device Compatibility
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">05</div>
+              <h3>Toolchains</h3>
+              <p>On-demand HTTPS with <strong>SHA-256</strong> checks.</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="bento-num">06</div>
+              <h3>Editor &amp; Git</h3>
+              <p>Syntax tabs &amp; GitHub PAT push/pull.</p>
             </div>
           </div>
         </div>
 
-        <div class="notice-row">
+        <div style="margin-top: 24px; text-align: right;">
+          <a href="device-check.html" class="text-link">
+            Check Device Compatibility
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="notice-row" style="margin-top: 24px;">
           <div class="notice-item notice-warn">
             <strong>JVM Dependency (Kotlin &amp; Groovy)</strong>
             <code>Main.kt</code> and <code>Main.groovy</code> require <strong>Java (OpenJDK 21)</strong> to be installed first from the compiler menu.
