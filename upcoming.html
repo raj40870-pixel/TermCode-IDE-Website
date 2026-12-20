@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Features &amp; Future Update Notice — CodeEditor IDE - Mobile Coding</title>
+  <meta name="description" content="Planned features and improvements for future releases of CodeEditor IDE - Mobile Coding." />
+  <link rel="canonical" href="https://termcode-ide-website.pages.dev/upcoming.html" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=35" />
+  <style>
+    .up-hero {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(640px circle at 84% 18%, rgba(124, 58, 237, 0.12), transparent 62%),
+        radial-gradient(620px circle at 14% 82%, rgba(37, 99, 235, 0.11), transparent 62%);
+      border-bottom: 1px solid var(--border);
+      padding: clamp(44px, 5.5vw, 72px) 0;
+    }
+    .up-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      color: var(--brand);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .up-hero h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .up-lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 66ch;
+    }
+    .up-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .up-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .up-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink-strong);
+    }
+    .up-card p {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .up-note {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="CodeEditor IDE - Mobile Coding" referrerpolicy="no-referrer" />
+        <div class="brand-text">
+          <span class="brand-name">CodeEditor IDE</span>
+          <span class="brand-sub">Mobile Coding</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#preview">Preview</a>
+        <a href="index.html#languages">Languages</a>
+        <a href="device-check.html">Device Check</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#download" class="btn btn-primary btn-sm">Download App</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="up-hero">
+      <div class="wrap">
+        <span class="up-badge">Future Release Notice · Planning Stage</span>
+        <h1>Upcoming Features &amp; Improvements</h1>
+        <p class="up-lead">
+          <strong>v1.43.1</strong> is our current live release. In our upcoming future updates, we are planning a major upgrade to <strong>CodeEditor IDE - Mobile Coding</strong> focused on speed, stability, and a pro desktop-grade coding experience on Android.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="up-grid">
+          <article class="up-card">
+            <h3>Pro Mobile IDE Interface</h3>
+            <p>A cleaner workspace with a compact side navigation rail (Files, Search, Git, AI, Terminal, Settings) to maximize coding space, along with customizable themes (One Dark Pro, Dracula, Monokai), fonts, and editor controls.</p>
+          </article>
+          <article class="up-card">
+            <h3>Unified 43-Language &amp; Node.js Runtime</h3>
+            <p>A smoother, rebuilt runtime architecture with automatic environment setup — reducing setup errors across all 43 programming languages and bringing native Node.js execution.</p>
+          </article>
+          <article class="up-card">
+            <h3>Full-Stack Support &amp; Live Preview</h3>
+            <p>Run HTML/CSS/JS websites as well as Full-Stack (Node.js / Express) projects directly on your phone with 1-tap Live Preview and an integrated DevTools Console.</p>
+          </article>
+          <article class="up-card">
+            <h3>Upgraded File &amp; Folder Explorer</h3>
+            <p>Create nested folders &amp; files, import ZIPs or start from project templates, use Multi-Select (Copy, Move, Delete), and toggle Folders First or Show Hidden Files (.env).</p>
+          </article>
+          <article class="up-card">
+            <h3>Global Search &amp; Replace</h3>
+            <p>Search and replace code across your entire project workspace with quick file jump and regex support.</p>
+          </article>
+          <article class="up-card">
+            <h3>Improved Git &amp; GitHub Workflow</h3>
+            <p>Easier GitHub Token connection, repo cloning, staged/unstaged changes view, and 1-tap Commit &amp; Push.</p>
+          </article>
+          <article class="up-card">
+            <h3>BYOK AI Assistant Upgrades</h3>
+            <p>Clean inline code suggestions with 1-tap Apply to File and encrypted AES-256 key management (Gemini, OpenAI, Groq, Claude).</p>
+          </article>
+          <article class="up-card">
+            <h3>Smarter Linux Terminal</h3>
+            <p>Better <code>aarch64</code> shell stability, quick command chips, and cleaner output streaming.</p>
+          </article>
+        </div>
+
+        <div class="up-note">
+          <strong>Note:</strong> These features are planned for future releases and are not yet part of the current build. We will work on them step by step and provide them to you in an upcoming update as soon as everything is ready.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <a href="index.html" class="foot-brand">
+            <img src="assets/images/logo.png" alt="CodeEditor IDE - Mobile Coding" referrerpolicy="no-referrer" />
+            <span>CodeEditor IDE - Mobile Coding</span>
+          </a>
+          <p style="max-width: 40ch; line-height: 1.65;">
+            Open-source mobile IDE for Android (<code>aarch64</code>) powered by an embedded Linux environment and Termux-derived toolchains.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#preview">Walkthrough &amp; Preview</a></li>
+            <li><a href="index.html#languages">43 Languages</a></li>
+            <li><a href="device-check.html">Check My Device</a></li>
+            <li><a href="https://forms.gle/d1WHGyzx281hP8yFA" target="_blank" rel="noopener noreferrer">Feedback Form</a></li>
+            <li><a href="upcoming.html">Upcoming Features</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Open Source &amp; Support</h4>
+          <ul>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE" target="_blank" rel="noopener noreferrer">Source Code (GitHub)</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License</a></li>
+            <li><a href="https://github.com/raj40870-pixel/CodeEditor-IDE/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog &amp; Releases</a></li>
+            <li><a href="about.html">About Developer</a></li>
+            <li><a href="mailto:codeeditor.mobile.ide@gmail.com">codeeditor.mobile.ide@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 CodeEditor IDE - Mobile Coding</span>
+        <span>Open Source · GNU GPL v3.0 · Package app.code.editor</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=25"></script>
+</body>
+</html>
