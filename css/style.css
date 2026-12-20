@@ -750,6 +750,10 @@ header {
   align-items: stretch;
 }
 
+.dist-shell > * {
+  min-width: 0;
+}
+
 .channel-list {
   border-top: 1px solid var(--border);
 }
@@ -1417,7 +1421,7 @@ footer {
 @media (max-width: 1024px) {
   .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-span-2 { grid-column: span 2; }
-  .dist-shell { grid-template-columns: 1fr; }
+  .dist-shell { grid-template-columns: minmax(0, 1fr); }
   .qr-panel { flex-direction: row; text-align: left; justify-content: flex-start; gap: 24px; }
   .qr-box { margin-bottom: 0; flex-shrink: 0; }
 }
@@ -1448,7 +1452,14 @@ footer {
   .stage-arrow { width: 28px; height: 28px; }
   .hero-grid { overflow: hidden; }
   .channel-row { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .channel-row .btn { width: 100%; }
+  .channel-row .btn { width: 100%; justify-content: center; }
+  .hash-bar { flex-wrap: wrap; padding: 12px; gap: 10px; }
+  .hash-text { white-space: normal; word-break: break-all; overflow-wrap: anywhere; flex: 1 1 100%; font-size: 0.72rem; }
+  .copy-btn { width: 100%; text-align: center; }
+  .filter-tabs { display: flex; flex-wrap: wrap; width: 100%; overflow-x: visible; }
+  .filter-tab { flex: 1 1 auto; text-align: center; font-size: 0.78rem; padding: 7px 10px; }
+  .lang-table th, .lang-table td { padding: 11px 10px; font-size: 0.8rem; white-space: normal; word-break: break-word; }
+  .lang-status { white-space: normal; font-size: 0.72rem; }
   .cta-row .btn { width: 100%; }
   .qr-panel { flex-direction: column; text-align: center; }
   .lang-search { max-width: 100%; }
