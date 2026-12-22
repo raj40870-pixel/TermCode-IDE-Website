@@ -1,13 +1,13 @@
 {
-    "versionCode": 37,
-    "versionName": "1.40",
+    "versionCode": 41,
+    "versionName": "1.43.1",
     "storeUrl": "https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor",
-    "apkUrl": "https://termcode-ide-website.pages.dev/apk/CodeEditor-v1.40.apk",
-    "latestApkUrl": "https://termcode-ide-website.pages.dev/apk/CodeEditor-v1.40.apk",
+    "apkUrl": "https://github.com/raj40870-pixel/CodeEditor-IDE/releases/download/apk/CodeEditor-v1.43.1.final.apk",
+    "latestApkUrl": "https://github.com/raj40870-pixel/CodeEditor-IDE/releases/download/apk/CodeEditor-v1.43.1.final.apk",
     "websiteUrl": "https://termcode-ide-website.pages.dev/",
-    "sha256": "c713779391a326d7333a08b52906417e47bee83ebfe6d2627f9637289afdd63a",
-    "fileSize": "3.43 MB",
-    "fileSizeBytes": 3594580,
-    "releaseNotes": "CodeEditor IDE v1.40 (versionCode 37, Target SDK 36, package app.code.editor): Officially available download with 15 verified offline programming languages, embedded Linux environment, 5-tab Pro UI, Git and GitHub PAT support, and built-in Browser and DevTools.",
-    "publishedAt": "2026-12-07"
+    "sha256": "782B00DA7EE97AA3FE77963FB9CF3EF1E4255BD3D3FC434D0C0E3068465C59E2",
+    "fileSize": "3.39 MB",
+    "fileSizeBytes": 3557231,
+    "releaseNotes": "CodeEditor IDE v1.43.1 (versionCode 41, Target SDK 36, package app.code.editor): Officially published live on Indus / PhonePe Appstore and GitHub Releases with 43 verified offline programming languages, 64-bit arm64-v8a Linux environment, 6-tab Pro UI, Git and GitHub PAT support, and BYOK AI Coding Assistant.",
+    "publishedAt": "2026-12-22"
 }
