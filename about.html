@@ -1,216 +1,744 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Developer - Kamaljit | Agentic AI & Open-Source Builder</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Developer — Kamaljit | Agentic AI, Full-Stack &amp; Android Builder</title>
+  <meta name="description" content="Kamaljit — Creator of CodeEditor IDE, Full-Stack & Flutter/Android Developer, and Agentic AI Builder from Jalandhar, Punjab." />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=35" />
   <style>
-    .about-card {
-      max-width: 900px;
-      margin: 50px auto;
-      padding: 36px;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 14px;
-      color: #e6edf3;
+    :root {
+      --dev-bg: #070b12;
+      --dev-surface: rgba(17, 24, 39, 0.78);
+      --dev-border: rgba(148, 163, 184, 0.16);
+      --dev-cyan: #38bdf8;
+      --dev-indigo: #818cf8;
+      --dev-green: #22c55e;
     }
-    .about-card h1 { margin-bottom: 6px; color: #ffffff; font-size: 2.2rem; }
-    .dev-location { color: #8b949e; font-size: 0.92rem; margin-bottom: 12px; }
-    .dev-subtitle {
-      display: inline-block;
-      padding: 5px 14px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
-      border: 1px solid #38bdf8;
+
+    body {
+      background: var(--dev-bg);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Animated Aurora Background */
+    .dev-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.28;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #38bdf8, transparent 70%);
+      top: -120px; left: -90px;
+    }
+    .orb-2 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #818cf8, transparent 70%);
+      top: 140px; right: -100px;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, #22c55e, transparent 70%);
+      bottom: -80px; left: 35%;
+      opacity: 0.16;
+      animation-delay: -9s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 28px) scale(1.08); }
+    }
+
+    .dev-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Scroll Reveal */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-reveal].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Card */
+    .dev-hero {
+      background: var(--dev-surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--dev-border);
       border-radius: 20px;
-      font-size: 0.88rem;
+      padding: clamp(24px, 4vw, 42px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dev-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.45), rgba(129, 140, 248, 0.2), transparent 60%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      font-size: 0.8rem;
       font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseRing 1.8s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .dev-hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      background: linear-gradient(95deg, #ffffff 10%, #7dd3fc 60%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .typing-line {
+      font-family: var(--mono, monospace);
+      font-size: 1.02rem;
+      color: var(--dev-cyan);
+      min-height: 28px;
+      margin-bottom: 10px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--dev-cyan);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .dev-meta {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .hero-bio {
+      color: #cbd5e1;
+      line-height: 1.72;
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+    .cta-upwork {
+      background: linear-gradient(135deg, #14a800, #22c55e);
+      color: #041309;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.25);
+    }
+    .cta-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.22);
+    }
+    .cta-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--dev-border);
+      color: #e2e8f0;
+    }
+    .cta-ghost:hover { border-color: var(--dev-cyan); color: #ffffff; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
       margin-bottom: 24px;
     }
-    .about-card h2 {
-      margin-top: 32px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #30363d;
+    .stat-card {
+      background: var(--dev-surface);
+      border: 1px solid var(--dev-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
       color: #ffffff;
-      font-size: 1.3rem;
+      font-family: var(--mono, monospace);
     }
-    .about-card p { line-height: 1.75; color: #c9d1d9; }
-    
-    .exp-item {
-      margin-bottom: 16px;
-      padding-left: 14px;
-      border-left: 3px solid #38bdf8;
-    }
-    .exp-item h3 { margin: 0; font-size: 1.05rem; color: #ffffff; }
-    .exp-meta { font-size: 0.85rem; color: #8b949e; margin: 2px 0 6px 0; }
+    .stat-lbl { font-size: 0.84rem; color: #94a3b8; margin-top: 2px; }
 
-    .proj-grid {
+    /* Terminal Story Card */
+    .term-card {
+      background: #0b101b;
+      border: 1px solid var(--dev-border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+    }
+    .term-bar {
+      background: #131b2b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--dev-border);
+    }
+    .term-dots { display: flex; align-items: center; gap: 7px; font-family: monospace; font-size: 0.82rem; color: #94a3b8; }
+    .td { width: 10px; height: 10px; border-radius: 50%; }
+    .td.r { background: #ef4444; } .td.y { background: #f59e0b; } .td.g { background: #22c55e; }
+    .term-tabs { display: flex; gap: 6px; }
+    .term-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .term-tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+    .term-body { padding: 22px; }
+    .term-pane { display: none; animation: fadePane 0.35s ease; }
+    .term-pane.active { display: block; }
+    @keyframes fadePane { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .term-cmd { font-family: monospace; color: #4ade80; font-size: 0.88rem; margin-bottom: 10px; }
+    .term-pane p { color: #cbd5e1; line-height: 1.72; font-size: 0.95rem; margin-bottom: 10px; }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 34px 0 16px;
+    }
+    .sec-head h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Services / Freelance Grid */
+    .srv-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
-      margin-top: 14px;
+      margin-bottom: 24px;
     }
-    .proj-item {
-      background: #0d1117;
-      border: 1px solid #30363d;
-      padding: 18px;
-      border-radius: 10px;
+    .srv-card {
+      background: var(--dev-surface);
+      border: 1px solid var(--dev-border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .srv-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 197, 94, 0.45);
+      box-shadow: 0 14px 32px rgba(34, 197, 94, 0.1);
+    }
+    .srv-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .srv-card h3 { font-size: 1.05rem; color: #ffffff; margin-bottom: 6px; }
+    .srv-card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+
+    /* Filter Chips & Projects */
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .flt-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dev-border);
+      color: #94a3b8;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .flt-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--dev-cyan);
+      color: #ffffff;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .proj-card {
+      background: var(--dev-surface);
+      border: 1px solid var(--dev-border);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .proj-item h3 { margin: 0 0 8px 0; color: #58a6ff; font-size: 1.08rem; }
-    .proj-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: #21262d;
-      color: #79c0ff;
-      margin-bottom: 8px;
+    .proj-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 18px 36px rgba(56, 189, 248, 0.12);
     }
-    .proj-links { margin-top: 14px; display: flex; gap: 14px; font-size: 0.88rem; }
-    .proj-links a {
+    .proj-card.hidden-card { display: none; }
+    .proj-badge {
       display: inline-block;
-      padding: 6px 12px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    .proj-card h3 { font-size: 1.1rem; color: #ffffff; margin-bottom: 8px; }
+    .proj-card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+    .proj-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .proj-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: #38bdf8;
       text-decoration: none;
-      font-weight: 600;
     }
-    .proj-links a:hover {
-      background: rgba(56, 189, 248, 0.25);
-    }
+    .proj-links a:hover { background: rgba(56, 189, 248, 0.25); }
 
-    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    /* Experience Timeline */
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .tl-item {
+      background: var(--dev-surface);
+      border: 1px solid var(--dev-border);
+      border-left: 3px solid var(--dev-cyan);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .tl-item h3 { font-size: 1.02rem; color: #ffffff; margin-bottom: 2px; }
+    .tl-meta { font-size: 0.82rem; color: #7dd3fc; margin-bottom: 6px; }
+    .tl-item p { font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+
+    /* Skills Pills */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill-pill {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #c9d1d9;
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dev-border);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-
-    .dev-actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .dev-actions a {
-      padding: 10px 18px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      background: #238636;
-      color: #ffffff;
-    }
-    .dev-actions a.outline {
-      background: #21262d;
-      border: 1px solid #30363d;
-    }
+    .skill-pill:hover { border-color: var(--dev-cyan); transform: translateY(-2px); color: #fff; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="about-card">
-      <p style="margin-bottom: 16px;"><a href="" style="color: #58a6ff; text-decoration: none;">← Back to Home</a></p>
-      <h1>Kamaljit</h1>
-      <div class="dev-location">Jalandhar, Punjab, India • BCA (3rd Sem) at Lovely Professional University (LPU)</div>
-      <span class="dev-subtitle">Agentic AI Developer • AI Automation &amp; Open-Source Builder</span>
+  <div class="dev-aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-      <h2>About Me &amp; My Focus</h2>
-      <p>
-        Hi! I'm <strong>Kamaljit</strong>, an <strong>Agentic AI &amp; Automation Developer</strong> from Punjab, India, currently in the <strong>3rd semester of my Bachelor of Computer Applications (BCA)</strong> at <strong>Lovely Professional University (LPU)</strong>. 
-        My primary focus is building autonomous AI agents, intelligent workflow automations, and AI-powered web platforms.
-      </p>
-      <p style="margin-top: 10px;">
-        While traditional Android app development is not my primary career path, I created <strong>CodeEditor IDE</strong> as my personal open-source dream project to give students and developers a free, offline Linux-powered coding environment on mobile.
-      </p>
-
-      <h2>Experience &amp; Internships</h2>
-      <div class="exp-item">
-        <h3>Agentic AI Intern — Nyra Private Limited</h3>
-        <div class="exp-meta">Sep 2026 – Present • Python, AI Agents, LLM Workflows</div>
-        <p style="margin: 0; font-size: 0.92rem;">Building agentic AI pipelines, Python automation tools, and intelligent LLM-driven workflows.</p>
-      </div>
-      <div class="exp-item">
-        <h3>AI Automation &amp; Intelligent Solutions Intern — BharatCares x IBM SkillsBuild (AICTE)</h3>
-        <div class="exp-meta">Jun 2026 – Jul 2026 • Autonomous AI Agents &amp; Task Automation</div>
-        <p style="margin: 0; font-size: 0.92rem;">Designed AI automation workflows and intelligent solution prototypes across a 6-week AICTE-affiliated industry track.</p>
-      </div>
-      <div class="exp-item">
-        <h3>Full Stack Development Mentee — Pregrad Mentorship Program</h3>
-        <div class="exp-meta">Jan 2026 – May 2026 • React, Node.js, Express, MongoDB</div>
-        <p style="margin: 0; font-size: 0.92rem;">Developed end-to-end full-stack web applications with scalable UI components and RESTful APIs.</p>
-      </div>
-
-      <h2>Other Live Projects</h2>
-      <div class="proj-grid">
-        <div class="proj-item">
-          <div>
-            <span class="proj-tag">Cloud Build SaaS</span>
-            <h3>APKify Builder</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              Cloud-based SaaS converting website URLs, HTML/CSS/JS, and ZIP projects into installable Android APKs via Docker &amp; automated cloud builds.
-            </p>
-          </div>
-          <div class="proj-links">
-            <a href="https://apkify-builder.apk-in.workers.dev/" target="_blank" rel="noopener noreferrer">Visit Live App ↗</a>
-          </div>
+  <header class="site-header" style="position: relative; z-index: 2;">
+    <div class="wrap nav">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="CodeEditor IDE" referrerpolicy="no-referrer" />
+        <div class="brand-text">
+          <span class="brand-name">CodeEditor IDE</span>
+          <span class="brand-sub">Developer Profile</span>
         </div>
-
-        <div class="proj-item">
-          <div>
-            <span class="proj-tag">AI &amp; Gemini API</span>
-            <h3>Career Nav AI</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              AI career platform offering resume ATS score analysis, personalized roadmaps, salary insights, and a bilingual (Hindi-English) AI mentor.
-            </p>
-          </div>
-          <div class="proj-links">
-            <a href="https://carrer-nav-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live App ↗</a>
-          </div>
-        </div>
-
-        <div class="proj-item">
-          <div>
-            <span class="proj-tag">Cloud Execution</span>
-            <h3>Online Multi-Language Compiler</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              Web-based online code execution environment supporting 20+ programming languages directly in the browser.
-            </p>
-          </div>
-          <div class="proj-links">
-            <a href="https://compilar.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Live App ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <h2>Core Technical Stack</h2>
-      <div class="skills-wrap">
-        <span class="skill-pill">Agentic Workflows</span>
-        <span class="skill-pill">Prompt Engineering</span>
-        <span class="skill-pill">Gemini API</span>
-        <span class="skill-pill">Python</span>
-        <span class="skill-pill">JavaScript</span>
-        <span class="skill-pill">React.js</span>
-        <span class="skill-pill">Node.js &amp; Express</span>
-        <span class="skill-pill">MongoDB</span>
-        <span class="skill-pill">Docker &amp; Linux Shell</span>
-        <span class="skill-pill">Vercel &amp; Cloudflare Workers</span>
-      </div>
-
-      <h2>Connect</h2>
-      <div class="dev-actions">
-        <a href="https://github.com/raj40870-pixel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/kamaljit-kamaljit-a6a081396/" target="_blank" rel="noopener noreferrer" class="outline">LinkedIn</a>
-        <a href="https://drive.google.com/file/d/1qpxSKOou5BGHvla2Wp_sS1IO2LMGsC7T/view" target="_blank" rel="noopener noreferrer" class="outline">📄 View Resume</a>
-        <a href="mailto:kamaljit444501@gmail.com" class="outline">kamaljit444501@gmail.com</a>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming v1.43.2</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+      </nav>
+      <div class="nav-cta-group">
+        <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Hire on Upwork</a>
       </div>
     </div>
-  </div>
+  </header>
+
+  <main class="dev-wrap">
+    <!-- Hero -->
+    <section class="dev-hero" data-reveal>
+      <span class="avail-badge"><span class="pulse-dot"></span> Open to Freelance Projects &amp; Collaborations</span>
+      <h1>Kamaljit</h1>
+      <div class="typing-line"><span id="typedRole"></span><span class="cursor"></span></div>
+      <div class="dev-meta">Jalandhar, Punjab · BCA Student @ Lovely Professional University · Creator of CodeEditor IDE</div>
+      <p class="hero-bio">
+        I build practical, real-world software across <strong>Full-Stack Web</strong>, <strong>Android &amp; Flutter Mobile Apps</strong>, and <strong>Agentic AI Automation</strong>. From creating an offline 43+ language Linux IDE for Android to shipping cloud SaaS builders and ML predictors, I focus on turning ambitious ideas into working products.
+      </p>
+      <div class="hero-actions">
+        <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="cta-btn cta-upwork">Hire Me on Upwork ↗</a>
+        <a href="mailto:kamaljit444501@gmail.com" class="cta-btn cta-primary">Email Me</a>
+        <a href="https://github.com/raj40870-pixel" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost">GitHub</a>
+        <a href="https://www.linkedin.com/in/kamal-jit-a6a081396" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- Live Stats -->
+    <section class="stats-grid" data-reveal>
+      <div class="stat-card">
+        <div class="stat-num" data-count="43">0</div>
+        <div class="stat-lbl">Offline Languages + Full-Stack</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="ghReposCount">15+</div>
+        <div class="stat-lbl">Public GitHub Repositories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="3">0</div>
+        <div class="stat-lbl">Industry Internships</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Indus</div>
+        <div class="stat-lbl">Appstore Published IDE</div>
+      </div>
+    </section>
+
+    <!-- Interactive Story Terminal -->
+    <section class="term-card" data-reveal>
+      <div class="term-bar">
+        <div class="term-dots">
+          <span class="td r"></span><span class="td y"></span><span class="td g"></span>
+          <span>kamaljit@dev:~</span>
+        </div>
+        <div class="term-tabs">
+          <button type="button" class="term-tab active" data-pane="origin">Origin Story</button>
+          <button type="button" class="term-tab" data-pane="vision">Why Open Source</button>
+          <button type="button" class="term-tab" data-pane="certs">Achievements</button>
+        </div>
+      </div>
+      <div class="term-body">
+        <div id="pane-origin" class="term-pane active">
+          <div class="term-cmd">$ cat origin_story.txt</div>
+          <p>My journey started in my <strong>2nd semester</strong> with a simple goal: build an IDE that runs code directly. I began experimenting with HTML/CSS/JS prototypes in Gemini and Google AI Studio, then moved to a laptop to build a multi-language compiler website supporting C, C++, Java, Python, and JavaScript.</p>
+          <p>Once that worked, I asked a bigger question: <em>"How can students compile Rust, C++, Python, and Full-Stack projects offline on a phone?"</em> That research led to <strong>CodeEditor IDE</strong> — an open-source <code>aarch64</code> Android IDE now live on the Indus Appstore.</p>
+        </div>
+        <div id="pane-vision" class="term-pane">
+          <div class="term-cmd">$ echo $MISSION</div>
+          <p>Many students don't always have access to a high-end laptop. Making <strong>CodeEditor IDE</strong> open source under <strong>GPL-3.0</strong> lets learners inspect real Android, PRoot Linux, and AI tool integrations while coding anywhere from their phone.</p>
+        </div>
+        <div id="pane-certs" class="term-pane">
+          <div class="term-cmd">$ ls ./certifications</div>
+          <p>• <strong>Operating System Fundamentals</strong> — NPTEL (IIT / Swayam) 12-Week Course<br/>
+             • <strong>Bharatiya Antariksh Hackathon 2026</strong> — ISRO x Hack2skill Participant<br/>
+             • <strong>Board2Code Hackathon 2026</strong> — NetPractice Campus x LPU<br/>
+             • <strong>Python Programming</strong> — UST Coursera Certified Training</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Freelance / Hire Me Services -->
+    <div id="services" class="sec-head" data-reveal>
+      <h2>What I Can Build For You</h2>
+    </div>
+    <section class="srv-grid" data-reveal>
+      <article class="srv-card">
+        <div class="srv-icon">🌐</div>
+        <h3>Full-Stack Web Applications</h3>
+        <p>End-to-end websites, SaaS dashboards, REST APIs, and databases using React.js, Vite, Node.js, Express, and MongoDB.</p>
+      </article>
+      <article class="srv-card">
+        <div class="srv-icon">📱</div>
+        <h3>Android &amp; Flutter Mobile Apps</h3>
+        <p>Custom native Android (Java/Kotlin) and cross-platform Flutter apps with clean UI, local storage, API integration, and Play/Indus release setup.</p>
+      </article>
+      <article class="srv-card">
+        <div class="srv-icon">🤖</div>
+        <h3>AI Automation &amp; ML Tools</h3>
+        <p>Custom Gemini/LLM assistants, resume/document analyzers, automated workflows, and Python scikit-learn / Streamlit prediction apps.</p>
+      </article>
+    </section>
+
+    <!-- Featured Projects -->
+    <div id="projects" class="sec-head" data-reveal>
+      <h2>Featured Projects</h2>
+      <div class="filter-row">
+        <button type="button" class="flt-btn active" data-filter="all">All</button>
+        <button type="button" class="flt-btn" data-filter="mobile">Android &amp; Cloud</button>
+        <button type="button" class="flt-btn" data-filter="ai">AI &amp; ML</button>
+      </div>
+    </div>
+    <section class="proj-grid" data-reveal>
+      <article class="proj-card" data-cat="mobile">
+        <div>
+          <span class="proj-badge">Open-Source Android IDE</span>
+          <h3>CodeEditor IDE</h3>
+          <p>Linux-powered Android IDE supporting 43+ languages, React + Express Full-Stack runner, offline Web Sandbox, Git integration, and BYOK AI Assistant.</p>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/raj40870-pixel/CodeEditor-IDE" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/" target="_blank" rel="noopener noreferrer">Indus Appstore</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="mobile">
+        <div>
+          <span class="proj-badge">Cloud SaaS · Docker · Android SDK</span>
+          <h3>APKify Builder</h3>
+          <p>Cloud SaaS converting website URLs, HTML/CSS/JS, and ZIPs into installable Android APKs using Docker (OpenJDK 17 + Android SDK) on GitHub Actions.</p>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/raj40870-pixel/apkify-builder" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://apkify-builder.apk-in.workers.dev" target="_blank" rel="noopener noreferrer">Live App</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="ai">
+        <div>
+          <span class="proj-badge">Gemini API · MERN Stack</span>
+          <h3>Career Nav AI</h3>
+          <p>Free AI career &amp; resume analyzer providing ATS score insights, personalized roadmaps, salary insights, and bilingual Hindi-to-English mock interviews.</p>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/raj40870-pixel/Ai-skill-" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://carrer-nav-ai.vercel.app" target="_blank" rel="noopener noreferrer">Live App</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="ai">
+        <div>
+          <span class="proj-badge">Python · scikit-learn · Streamlit</span>
+          <h3>Dynamic Pricing Predictor</h3>
+          <p>End-to-end ML ride-fare engine analyzing distance, traffic speed, weather, and driver supply-demand multipliers (R² = 0.9972).</p>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/raj40870-pixel/dynamic-pricing-predictor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://raj40870-pixel-dynamic-pricing-predictor-app-ubxbb2.streamlit.app/" target="_blank" rel="noopener noreferrer">Live App</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="ai">
+        <div>
+          <span class="proj-badge">CNN · Webcam AI · Spotify</span>
+          <h3>MoodTunes — Emotion Playlist</h3>
+          <p>Reads real-time facial expressions via browser CNN with explicit camera consent and maps moods to curated Spotify playlists.</p>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/raj40870-pixel/facial-emotion-playlist-generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://raj40870-pixel.github.io/facial-emotion-playlist-generator/" target="_blank" rel="noopener noreferrer">Live App</a>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="ai">
+        <div>
+          <span class="proj-badge">GitHub API · Skill Ranking</span>
+          <h3>GitSnap — Micro-Resume</h3>
+          <p>Fetches public GitHub repositories, languages, and topics via the GitHub API to rank top skills and generate a one-paragraph micro-resume.</p>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/raj40870-pixel/github-micro-resume-generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://raj40870-pixel.github.io/github-micro-resume-generator/" target="_blank" rel="noopener noreferrer">Live App</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Internships -->
+    <div class="sec-head" data-reveal>
+      <h2>Internships &amp; Experience</h2>
+    </div>
+    <section class="timeline" data-reveal>
+      <div class="tl-item">
+        <h3>Agentic AI Intern — Nyra Private Limited</h3>
+        <div class="tl-meta">Sep 2026 – Present · Python, AI Agents, LLM Workflows</div>
+        <p>Building agentic AI pipelines, LLM workflows, and task automation tools.</p>
+      </div>
+      <div class="tl-item">
+        <h3>AI Automation &amp; Intelligent Solutions Intern — BharatCares x IBM SkillsBuild (AICTE)</h3>
+        <div class="tl-meta">Jun 2026 – Jul 2026 · 6-Week Industry Track</div>
+        <p>Designed autonomous AI agent prototypes and automation workflows for real-world problem statements.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Full Stack Development Mentee — Pregrad Mentorship Program</h3>
+        <div class="tl-meta">Jan 2026 – May 2026 · React, Node.js, Express, MongoDB</div>
+        <p>Engineered full-stack web applications, scalable UI components, and REST APIs.</p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <div class="sec-head" data-reveal>
+      <h2>Core Tech Stack</h2>
+    </div>
+    <section class="skills-wrap" data-reveal>
+      <span class="skill-pill">Python &amp; scikit-learn</span>
+      <span class="skill-pill">JavaScript (ES2024)</span>
+      <span class="skill-pill">React.js &amp; Vite</span>
+      <span class="skill-pill">Node.js &amp; Express</span>
+      <span class="skill-pill">MongoDB</span>
+      <span class="skill-pill">Android (Java / Kotlin)</span>
+      <span class="skill-pill">Flutter</span>
+      <span class="skill-pill">Gemini API &amp; AI Agents</span>
+      <span class="skill-pill">Docker &amp; GitHub Actions</span>
+      <span class="skill-pill">Linux / PRoot</span>
+      <span class="skill-pill">Streamlit &amp; Vercel</span>
+    </section>
+  </main>
+
+  <footer style="position: relative; z-index: 2;">
+    <div class="wrap">
+      <div class="foot-bottom">
+        <span>© 2026 Kamaljit · CodeEditor IDE</span>
+        <span>Available on Upwork · kamaljit444501@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Typing Role Animation
+    const roles = [
+      "Open-Source Android IDE Maintainer",
+      "Full-Stack & Flutter App Developer",
+      "Agentic AI & Automation Builder"
+    ];
+    const roleEl = document.getElementById("typedRole");
+    let rIdx = 0, cIdx = 0, deleting = false;
+    function tickRole() {
+      const word = roles[rIdx];
+      roleEl.textContent = deleting ? word.slice(0, cIdx--) : word.slice(0, cIdx++);
+      if (!deleting && cIdx > word.length) {
+        deleting = true;
+        setTimeout(tickRole, 1400);
+        return;
+      }
+      if (deleting && cIdx < 0) {
+        deleting = false;
+        rIdx = (rIdx + 1) % roles.length;
+        cIdx = 0;
+      }
+      setTimeout(tickRole, deleting ? 38 : 65);
+    }
+    tickRole();
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          e.target.querySelectorAll("[data-count]").forEach((num) => {
+            if (num.dataset.done) return;
+            num.dataset.done = "1";
+            const target = Number(num.dataset.count);
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 24));
+            const t = setInterval(() => {
+              cur = Math.min(target, cur + step);
+              num.textContent = cur + "+";
+              if (cur >= target) clearInterval(t);
+            }, 35);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+
+    // Terminal Tabs
+    document.querySelectorAll(".term-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".term-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".term-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("pane-" + btn.dataset.pane).classList.add("active");
+      });
+    });
+
+    // Project Filter
+    document.querySelectorAll(".flt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".flt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".proj-card").forEach((card) => {
+          card.classList.toggle("hidden-card", f !== "all" && card.dataset.cat !== f);
+        });
+      });
+    });
+
+    // Live GitHub Repo Count
+    fetch("https://api.github.com/users/raj40870-pixel")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d && d.public_repos) {
+          document.getElementById("ghReposCount").textContent = d.public_repos + "+";
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
-
-
