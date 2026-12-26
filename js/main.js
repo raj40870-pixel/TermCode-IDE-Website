@@ -95,6 +95,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (modalClose) modalClose.addEventListener("click", closeLightbox);
+  document.querySelectorAll("[data-upcoming-shot]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const img = card.querySelector("img");
+      if (img) openLightbox(img.src, img.alt);
+    });
+  });
   if (modal) {
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeLightbox();
