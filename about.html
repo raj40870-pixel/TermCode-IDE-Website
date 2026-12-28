@@ -506,6 +506,48 @@
       align-items: center;
       gap: 10px;
     }
+    .srv-cta {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: #0c1119;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .srv-cta strong { font-size: 1.02rem; display: block; }
+    .srv-cta span { font-size: 0.88rem; color: #94a3b8; }
+    .srv-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .inquiry-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    @media (max-width: 680px) { .inquiry-form { grid-template-columns: 1fr; } }
+    .inquiry-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(11, 17, 32, 0.85);
+      color: #f8fafc;
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .inquiry-field:focus { outline: none; border-color: var(--lamp); }
+    .inquiry-full { grid-column: 1 / -1; }
+    .inquiry-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .inquiry-status { font-size: 0.85rem; color: #a7f3d0; display: none; }
   </style>
 </head>
 <body>
@@ -519,7 +561,7 @@
     <a href="#work" class="dock-link">Projects</a>
     <a href="#story" class="dock-link">Story</a>
     <a href="https://github.com/raj40870-pixel" target="_blank" rel="noopener noreferrer" class="dock-link">GitHub</a>
-    <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="dock-link dock-cta">Hire Me</a>
+    <a href="#contact" class="dock-link dock-cta">Contact</a>
   </nav>
 
   <!-- 1. 3D Orbital Hero -->
@@ -536,7 +578,7 @@
           <span class="amber">Agentic AI &amp; App Creator.</span>
         </h1>
         <p class="hero-sub">
-          I'm <strong>Kamaljit</strong> — currently in my <strong>2nd Year (3rd Semester) of BCA</strong> at <strong>LPU</strong>. My focus is learning <strong>Agentic AI</strong> &amp; task automation workflows to turn ideas into real <strong>CodeEditor IDE</strong>, <strong>Full-Stack Web</strong>, and <strong>Android / Flutter Apps</strong>.
+          I'm <strong>Kamaljit</strong> — currently in my <strong>2nd Year (3rd Semester) of BCA</strong> at <strong>LPU</strong>. I build real-world software including <strong>CodeEditor IDE</strong>, <strong>Full-Stack Web Applications</strong>, and <strong>Android Apps</strong>.
         </p>
         <div class="hero-btns">
           <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="btn-pill btn-amber">Hire Me on Upwork ↗</a>
@@ -574,23 +616,30 @@
   <section class="services-sec" id="services">
     <div class="wrap" data-reveal>
       <div class="sec-kicker">What I Can Build For You</div>
-      <h2 class="sec-big">AI-Powered Delivery.</h2>
+      <h2 class="sec-big">Full-Stack &amp; Android Delivery.</h2>
       <div class="srv-grid">
         <article class="srv-box">
           <div class="srv-num">01</div>
-          <h3>Agentic AI &amp; Task Automation</h3>
-          <p>Need repetitive work automated? I design AI-driven workflows and agent pipelines that automate tasks, speed up execution, and save hours of manual effort.</p>
+          <h3>Full-Stack Web Applications</h3>
+          <p>Need a website, SaaS MVP, or web app? I build responsive frontends, REST APIs, and databases with React.js, Vite, Node.js, Express, and MongoDB.</p>
         </article>
         <article class="srv-box">
           <div class="srv-num">02</div>
-          <h3>Full-Stack Web Applications</h3>
-          <p>Need a website, SaaS MVP, or dashboard? I build responsive frontends, REST APIs, and databases with React.js, Vite, Node.js, Express, and MongoDB.</p>
+          <h3>Android Applications (Java &amp; Kotlin)</h3>
+          <p>Need a native Android mobile app? I deliver clean apps in Java and Kotlin — from UI design to tested, store-ready APK builds.</p>
         </article>
-        <article class="srv-box">
-          <div class="srv-num">03</div>
-          <h3>Android &amp; Flutter Apps</h3>
-          <p>Need an Android or cross-platform mobile app? I deliver clean apps in Java, Kotlin, and Flutter — from UI design to tested, store-ready APK builds.</p>
-        </article>
+      </div>
+      <div class="srv-cta">
+        <div>
+          <strong>Have a project in mind?</strong>
+          <span>Email <code>codeeditor.mobile.ide@gmail.com</code> directly, or reach out on Upwork / LinkedIn.</span>
+        </div>
+        <div class="srv-cta-actions">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=codeeditor.mobile.ide@gmail.com&su=Project%20Inquiry&body=Hi%20Kamaljit%2C%0A%0AI%20want%20to%20build%3A%20%0APlatform%20(Web%20%2F%20Android)%3A%20%0ATimeline%20%2F%20Budget%3A%20" target="_blank" rel="noopener noreferrer" class="btn-pill btn-amber">Email Me (Gmail) ↗</a>
+          <button type="button" id="copy-email-btn" class="btn-pill" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.35); color: #f8fafc; cursor: pointer;">Copy Email</button>
+          <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: #fff;">Upwork ↗</a>
+          <a href="https://www.linkedin.com/in/kamal-jit-a6a081396" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: var(--sky);">LinkedIn ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -732,20 +781,20 @@ public class MainActivity {
   </section>
 
   <!-- 6. Footer -->
-  <footer class="mega-footer">
+  <footer class="mega-footer" id="contact">
     <div class="wrap">
       <div class="connect-card">
         <div>
           <div class="sec-kicker">Open for Freelance &amp; Collaboration</div>
           <div class="foot-title">Let's Connect<span>.</span></div>
-          <p class="foot-sub">Have a Full-Stack Web, Android / Flutter, or AI Task Automation project in mind? Reach out directly.</p>
+          <p class="foot-sub">Have a Full-Stack Web or Android App project in mind? Email <strong>codeeditor.mobile.ide@gmail.com</strong> or connect on Upwork / LinkedIn.</p>
         </div>
         <div class="foot-links">
-          <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="btn-pill btn-amber">Upwork Profile ↗</a>
-          <a href="https://drive.google.com/file/d/1qpxSKOou5BGHvla2Wp_sS1IO2LMGsC7T/view" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: #fff;">View Resume ↗</a>
-          <a href="mailto:kamaljit444501@gmail.com" class="btn-pill" style="color: #fff;">Email Me</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=codeeditor.mobile.ide@gmail.com&su=Project%20Inquiry&body=Hi%20Kamaljit%2C%0A%0AI%20want%20to%20build%3A%20%0APlatform%20(Web%20%2F%20Android)%3A%20%0ATimeline%20%2F%20Budget%3A%20" target="_blank" rel="noopener noreferrer" class="btn-pill btn-amber">codeeditor.mobile.ide@gmail.com ↗</a>
+          <a href="https://www.upwork.com/freelancers/~01de1554997a06a9b1" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: #fff;">Upwork Profile ↗</a>
+          <a href="https://www.linkedin.com/in/kamal-jit-a6a081396" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: #fff;">LinkedIn ↗</a>
           <a href="https://github.com/raj40870-pixel" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: var(--sky);">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/kamal-jit-a6a081396" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: var(--mute);">LinkedIn ↗</a>
+          <a href="https://drive.google.com/file/d/1qpxSKOou5BGHvla2Wp_sS1IO2LMGsC7T/view" target="_blank" rel="noopener noreferrer" class="btn-pill" style="color: var(--mute);">View Resume ↗</a>
         </div>
       </div>
       <p style="color: var(--mute); font-size: 0.86rem; text-align: center;">© 2026 Kamaljit · Agentic AI &amp; Task Automation · Full-Stack Web &amp; Android / Flutter</p>
@@ -809,7 +858,7 @@ public class MainActivity {
       tick();
     })();
 
-    const words = ["Agentic AI & Automation", "Full-Stack Web Apps", "Android & Flutter Apps", "CodeEditor IDE"];
+    const words = ["Full-Stack Web Apps", "Android Apps", "Agentic AI", "CodeEditor IDE"];
     let wi = 0;
     setInterval(() => {
       wi = (wi + 1) % words.length;
@@ -820,6 +869,17 @@ public class MainActivity {
       entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); });
     }, { threshold: 0.1 });
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+    const copyEmailBtn = document.getElementById("copy-email-btn");
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("codeeditor.mobile.ide@gmail.com");
+          copyEmailBtn.textContent = "Copied ✓";
+          setTimeout(() => { copyEmailBtn.textContent = "Copy Email"; }, 1800);
+        } catch {}
+      });
+    }
   </script>
 </body>
 </html>
