@@ -635,10 +635,10 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 11px 10px 4px;
+  gap: 6px;
+  padding: 10px 8px 4px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: #cbd5e1;
 }
 
@@ -669,9 +669,9 @@ header {
   background: transparent;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 6px 9px;
+  padding: 5px 8px;
   border-radius: 8px;
   white-space: nowrap;
   flex-shrink: 0;
