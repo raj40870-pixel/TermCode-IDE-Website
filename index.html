@@ -181,7 +181,7 @@
             </button>
           </div>
 
-          <div class="stage-tabs" role="tablist" aria-label="App interface tabs">
+          <div class="stage-tabs" role="tablist" aria-label="App interface tabs" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;">
             <button type="button" class="stage-tab" role="tab" aria-selected="true"
               data-src="assets/images/v1432-code-editor.jpg"
               data-alt="CodeEditor IDE v1.43.2 Syntax-Highlighted Code Editor (Dracula Theme)"
@@ -193,11 +193,6 @@
               data-title="C++ Output"
               data-meta="43+ LANGS · SmartFixer">Terminal</button>
             <button type="button" class="stage-tab" role="tab" aria-selected="false"
-              data-src="assets/images/v1432-python-install.jpg"
-              data-alt="CodeEditor IDE v1.43.2 On-Demand Python 3.14 Runtime Installer"
-              data-title="Python 3.14 Setup"
-              data-meta="On-demand · SHA-256">Runtime</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false"
               data-src="assets/images/v1432-devtools-preview.jpg"
               data-alt="CodeEditor IDE v1.43.2 Built-in Offline Web Sandbox (localhost:8080)"
               data-title="Web Sandbox"
@@ -208,12 +203,22 @@
               data-title="AI Assistant"
               data-meta="BYOK · AES-256-GCM">AI</button>
             <button type="button" class="stage-tab" role="tab" aria-selected="false"
-              data-src="assets/images/v1432-git-sync.jpg"
-              data-alt="CodeEditor IDE v1.43.2 Git and GitHub Repository Sync"
-              data-title="Git &amp; GitHub"
-              data-meta="Create Repo · Push">Git</button>
+              data-src="assets/images/v1432-git-clone.jpg"
+              data-alt="CodeEditor IDE v1.43.2 Clone GitHub Repository Picker"
+              data-title="GitHub Clone"
+              data-meta="Verified · One-Tap Clone">Clone</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v1432-git-push.jpg"
+              data-alt="CodeEditor IDE v1.43.2 Select Repository for Push"
+              data-title="GitHub Push"
+              data-meta="Select Existing or New">Push</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false"
+              data-src="assets/images/v1432-git-create.jpg"
+              data-alt="CodeEditor IDE v1.43.2 Create New GitHub Repository In-App"
+              data-title="New Repo"
+              data-meta="Public or Private">Create Repo</button>
           </div>
-          <span class="stage-hint">Tap screen to zoom · Switch tabs to view all 6 screens</span>
+          <span class="stage-hint">Tap screen to zoom · Switch tabs to view all 7 screens</span>
         </div>
       </div>
     </section>
@@ -487,56 +492,6 @@
           </table>
           <div id="lang-empty" class="lang-empty" style="display: none;">No matching language found. Try another keyword or switch the release filter.</div>
         </div>
-      </div>
-    </section>
-
-    <!-- 5.5 Upcoming v1.43.2 Preview -->
-    <section id="upcoming-preview" style="padding: 64px 0; border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.35);">
-      <div class="wrap">
-        <div class="sec-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px;">
-          <div>
-            <span class="lang-status" style="display: inline-block; margin-bottom: 10px; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">v1.43.2 Final · Live on GitHub Releases</span>
-            <h2 style="margin-bottom: 6px;">Inside v1.43.2 Final</h2>
-            <p style="color: var(--text-muted); max-width: 62ch; margin: 0;">Offline Web Sandbox (:8080), Pro DevTools Console, SmartFixer 43-Language Auto-Healer, and Editor Themes.</p>
-          </div>
-          <a href="upcoming.html" class="btn btn-ghost-dark btn-sm">Full v1.43.2 Details →</a>
-        </div>
-
-        <div style="display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; -webkit-overflow-scrolling: touch;">
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-code-editor.jpg" alt="v1.43.2 Syntax-Highlighted Code Editor (C++ / Multi-Tab)" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">1. Code Editor (Dracula)</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-cpp-output.jpg" alt="v1.43.2 C++ Clang Compilation &amp; Output in Termux Terminal" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">2. C++ Compile &amp; Output</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-python-install.jpg" alt="v1.43.2 On-Demand Python 3.14 Runtime Installer" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">3. Python Auto-Installer</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-devtools-preview.jpg" alt="v1.43.2 Built-in Offline Web Sandbox (localhost:8080)" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">4. Offline Web Sandbox (:8080)</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-editor-themes.jpg" alt="v1.43.2 Editor Settings, Dracula Theme &amp; App Accent Colors" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">5. Themes &amp; Accents</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-ai-assistant.jpg" alt="v1.43.2 CodeEditor AI Assistant with Green Send &amp; File Attachments" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">6. CodeEditor AI Chat</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-tools-menu.jpg" alt="v1.43.2 Tools Menu, GitHub Token Vault &amp; 43+ Languages Guide" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">7. Tools &amp; 43+ Menu</figcaption>
-          </figure>
-          <figure data-upcoming-shot style="flex: 0 0 180px; scroll-snap-align: start; margin: 0; background: var(--surface, #0f172a); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: zoom-in;">
-            <img src="assets/images/v1432-git-sync.jpg" alt="v1.43.2 Git &amp; GitHub Repository Sync (Init, Clone, Commit, Push)" loading="lazy" style="width: 100%; border-radius: 10px; display: block; aspect-ratio: 9 / 19; object-fit: cover;" />
-            <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; text-align: center;">8. Git &amp; GitHub Sync</figcaption>
-          </figure>
-        </div>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px; text-align: right;">Swipe sideways · Click any screen to zoom ↗</p>
       </div>
     </section>
 
