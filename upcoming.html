@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v1.43.2 Final Release Notes — CodeEditor IDE - Mobile Coding</title>
+  <title>Upcoming v1.43.4 Features &amp; AI Capabilities — CodeEditor IDE - Mobile Coding</title>
   <meta name="description" content="Planned features and improvements for future releases of CodeEditor IDE - Mobile Coding." />
   <link rel="canonical" href="https://termcode-ide-website.pages.dev/upcoming.html" />
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
@@ -105,13 +105,13 @@
   <main>
     <section class="up-hero">
       <div class="wrap">
-        <span class="up-badge">Upcoming Release · v1.43.4 (Skipping v1.43.3)</span>
-        <h1>Upcoming Features &amp; v1.43.4 Roadmap</h1>
+        <span class="up-badge">Upcoming Release · v1.43.4 (Coming Very Soon)</span>
+        <h1>Upcoming v1.43.4 Features &amp; Autonomous AI</h1>
         <p class="up-lead">
-          <strong>v1.43.2 Final</strong> is our current GitHub Release (and submitted to Indus Appstore on <strong>Dec 29, 2026</strong>). Our next official public release will jump directly to <strong>v1.43.4</strong> — bringing an open-source <strong>OpenCode CLI AI Agent</strong> and <strong>Real-Time Red-Line Error Prediction</strong> directly to your mobile IDE.
+          <strong>v1.43.1</strong> is live on Indus Appstore &amp; QR download, and <strong>v1.43.2</strong> is available early on GitHub Releases (pending Indus Appstore review). Our next major release <strong>v1.43.4</strong> brings a self-healing <strong>Autonomous AI Coding Agent</strong>, <strong>Native OpenCode CLI</strong>, and <strong>Real-Time Red-Line Error Detection</strong>.
         </p>
         <div class="up-note" style="margin-top: 18px;">
-          <strong>Why v1.43.3 is Skipped:</strong> <code>v1.43.3</code> was reserved strictly as an internal / app-store-only hotfix version number (since app stores do not allow re-uploading an existing version name). To keep all channels unified — GitHub Releases, Indus Appstore, and this website — the next official release will skip <code>v1.43.3</code> and launch directly as <strong>v1.43.4</strong>.
+          <strong>Release Status:</strong> <code>v1.43.4</code> is complete and coming very soon (not yet publicly released). It will launch once our Indus Appstore release pipeline catches up.
         </div>
       </div>
     </section>
@@ -120,42 +120,46 @@
       <div class="wrap">
         <div class="up-grid">
           <article class="up-card">
-            <h3>Real-Time Error Analyzer (Red-Line Prediction)</h3>
-            <p>Whenever you type or paste code, the built-in analyzer automatically checks for syntax and compile errors in the background and highlights broken lines with a <strong>red underline</strong> — before you even tap Run.</p>
+            <h3>Autonomous AI Agent (Write-First &amp; Auto-Run)</h3>
+            <p>Ask the AI to write C, C++, Java, Python, or any of the <strong>43 offline languages</strong>: it writes the file first, automatically detects and installs the Linux environment or missing compiler toolchain, runs the code in a dedicated <strong>AI Terminal</strong>, and fixes errors until exit code <code>0</code>.</p>
           </article>
           <article class="up-card">
-            <h3>OpenCode CLI — Open-Source AI Agent</h3>
-            <p>Run the open-source <code>opencode</code> CLI coding agent directly inside the built-in <code>aarch64</code> Linux terminal. It can read your project files, apply multi-file edits, run compilers, and auto-fix errors in place — with 1-click installation so the core APK stays ~3.6 MB.</p>
+            <h3>Full Workspace &amp; Editor Tab Sync</h3>
+            <p>The AI Agent can create folders, read, write, edit, and delete workspace files safely inside your project sandbox. When AI deletes a file, it is automatically removed from both File Explorer and the top <strong>Editor Tabs</strong>.</p>
           </article>
           <article class="up-card">
-            <h3>BYOK API Key Auto-Sync for Terminal AI</h3>
-            <p>Automatically share your saved BYOK API keys (Gemini, OpenAI, Groq, OpenRouter) from the AI Assistant tab into your <code>opencode</code> terminal sessions — 100% free and open source, with zero paid subscriptions.</p>
+            <h3>Instant Website Builder &amp; 1280px Preview</h3>
+            <p>Tell the AI to build an HTML/CSS/JS site and it opens directly in the built-in <code>:8080</code> Offline Web Sandbox — complete with a genuine <strong>Mobile vs Desktop 1280px</strong> viewport toggle and <strong>Pro DevTools Console</strong> (<code>fetch</code>/<code>XHR</code> + JS error tracking).</p>
+          </article>
+          <article class="up-card">
+            <h3>Native OpenCode CLI (v1.3.1)</h3>
+            <p>Lightweight native Python 3 <strong>OpenCode CLI</strong> with Android download progress dialog, instant Python-free version check, and <strong>Fix Bugs &amp; Verify Run</strong> — scanning project files to fix real syntax, compiler, and logic bugs automatically.</p>
+          </article>
+          <article class="up-card">
+            <h3>Real-Time Red-Line Error Analyzer</h3>
+            <p>VS Code-style red wavy underlines and red line numbers as you type, paste, or switch tabs — catching missing <code>;</code>, <code>,</code>, <code>:</code>, mismatched HTML tags, and bracket/string errors across <strong>HTML, CSS, JS/TS, Python, JSON, and C/C++/Java</strong>.</p>
           </article>
           <article class="up-card">
             <h3>Git Visual Diff Viewer</h3>
-            <p>Tap any modified file in the GitHub tab before committing to preview line-by-line changes in clear <strong>green (+)</strong> and <strong>red (-)</strong> diff highlights.</p>
+            <p>Tap any modified file in the GitHub Working Tree before committing to inspect color-coded <strong>green (+)</strong> and <strong>red (-)</strong> line-by-line diffs directly inside the IDE.</p>
           </article>
           <article class="up-card">
-            <h3>In-App Update Notifier</h3>
-            <p>Automatic lightweight version check on startup so users immediately see when a new build is out, with direct 1-tap links to <strong>Visit Website</strong> or <strong>Go to Indus Appstore</strong>.</p>
+            <h3>Dual-Match Smart App Updater</h3>
+            <p>Silently syncs website release metadata with Indus Appstore availability so users only see update prompts once the store build is live — with 1-tap links to <strong>Indus Appstore</strong> or <strong>Direct Download APK</strong>.</p>
           </article>
           <article class="up-card">
-            <h3>Updated Compilers &amp; Language Packages</h3>
-            <p>Whenever new stable compiler versions or language packages are officially released upstream for <code>aarch64</code> Linux, we will update our embedded environment so you can always run code on the latest supported toolchains.</p>
-          </article>
-          <article class="up-card">
-            <h3>Already Live in v1.43.2 Final</h3>
-            <p><strong>SmartFixer</strong> (43+ language auto-healer), <strong>Create GitHub Repo</strong>, always-available <strong>Repo Picker</strong> on Push/Commit, <strong>Offline Web Sandbox (:8080)</strong> with Pro DevTools Console, and custom editor themes are already shipped and live today.</p>
+            <h3>Lean ~3.44 MB Build &amp; 43-Language Polish</h3>
+            <p>Removed unused bloat to keep the APK ultra-lightweight (~3.44 MB), fixed empty starter file creation from the 43-language picker, and synced theme accents across all open tabs.</p>
           </article>
         </div>
 
         <div class="up-note" style="margin-bottom: 16px;">
-          <strong>Official Mobile Scope:</strong> 43+ offline programming languages &amp; compilers on Android (<code>aarch64</code>) + built-in Offline Web Sandbox (<code>:8080</code> HTML5, CSS3, JavaScript ES2024 + Pro DevTools Console).
+          <strong>Official Mobile Scope:</strong> 43 offline programming languages &amp; compilers on Android (<code>aarch64</code>) + built-in Offline Web Sandbox (<code>:8080</code> HTML5, CSS3, JavaScript ES2024 + Pro DevTools Console).
         </div>
 
         <div class="up-note">
-          <strong>Current Release:</strong> <code>CodeEditor-v1.43.2.final.apk</code> (SHA-256: <code>92A5797A2251BFE24AB52962D270ACABBA74F8061C6BD91307BD6A3D22BCD877</code>) is live on <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/releases/tag/apk" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and submitted to Indus Appstore on <strong>Dec 29, 2026</strong> (under review).<br />
-          <strong>Next Major Release Policy:</strong> Our next official update will skip <code>v1.43.3</code> and launch directly as <strong>v1.43.4</strong>, focusing on meaningful features (OpenCode CLI AI Agent), stability, and upstream toolchain upgrades.
+          <strong>Current Live &amp; Early Releases:</strong> <code>v1.43.1</code> is live on <strong>Indus Appstore</strong> and the official website QR download. <code>v1.43.2</code> is available for early download on <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/releases/tag/apk" target="_blank" rel="noopener noreferrer">GitHub Releases</a> (pending Indus Appstore review).<br />
+          <strong>Next Release (v1.43.4):</strong> Coming very soon with all Autonomous AI Agent, OpenCode CLI, Real-Time Error Detection, and Git Visual Diff upgrades listed above.
         </div>
       </div>
     </section>
