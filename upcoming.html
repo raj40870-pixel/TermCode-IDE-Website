@@ -3,78 +3,346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upcoming v1.43.4 Features &amp; AI Capabilities — CodeEditor IDE - Mobile Coding</title>
-  <meta name="description" content="Planned features and improvements for future releases of CodeEditor IDE - Mobile Coding." />
+  <title>Upcoming v1.43.4 — Autonomous AI &amp; Smart IDE | CodeEditor IDE</title>
+  <meta name="description" content="Explore what's coming in CodeEditor IDE v1.43.4: Autonomous Write-First AI Agent, Native OpenCode CLI, Real-Time Red-Line Error Detection, 1280px Desktop Sandbox, and Git Visual Diff." />
   <link rel="canonical" href="https://termcode-ide-website.pages.dev/upcoming.html" />
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="stylesheet" href="css/style.css?v=35" />
   <style>
     .up-hero {
+      position: relative;
+      overflow: hidden;
       background-color: var(--bg);
       background-image:
-        radial-gradient(640px circle at 84% 18%, rgba(124, 58, 237, 0.12), transparent 62%),
-        radial-gradient(620px circle at 14% 82%, rgba(37, 99, 235, 0.11), transparent 62%);
+        radial-gradient(720px circle at 85% 12%, rgba(124, 58, 237, 0.14), transparent 60%),
+        radial-gradient(640px circle at 10% 85%, rgba(37, 99, 235, 0.12), transparent 60%);
       border-bottom: 1px solid var(--border);
-      padding: clamp(44px, 5.5vw, 72px) 0;
+      padding: clamp(48px, 6vw, 84px) 0 clamp(40px, 5vw, 64px);
     }
-    .up-badge {
+    .up-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(37, 99, 235, 0.1);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      color: var(--brand);
+      background: var(--brand-grad-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--brand-violet);
       font-family: var(--mono);
       font-size: 0.78rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .up-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
+      animation: upPulse 2s infinite;
+    }
+    @keyframes upPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
     }
     .up-hero h1 {
-      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.8vw, 3.15rem);
       font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 14px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink-strong);
+      margin-bottom: 16px;
+      max-width: 19ch;
+    }
+    .up-grad-text {
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .up-lead {
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       line-height: 1.65;
-      max-width: 66ch;
+      max-width: 64ch;
+      margin-bottom: 24px;
     }
-    .up-grid {
+    .up-timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .up-stage {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .up-stage.is-live { border-color: rgba(5, 150, 105, 0.35); background: var(--emerald-soft); color: var(--emerald-dark); }
+    .up-stage.is-next { border-color: var(--border-accent); background: var(--brand-grad-soft); color: var(--brand-violet); }
+    .up-arrow { color: var(--muted-light); font-weight: 700; }
+
+    /* Showcase split sections */
+    .up-showcase { padding: clamp(44px, 5.5vw, 72px) 0; border-bottom: 1px solid var(--border); }
+    .up-showcase.alt { background: var(--bg-subtle); }
+    .up-split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    @media (max-width: 880px) {
+      .up-split { grid-template-columns: 1fr; }
+    }
+    .up-kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+    }
+    .up-split h2 {
+      font-family: var(--display);
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: var(--ink-strong);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .up-split-desc {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .up-steps { display: grid; gap: 12px; }
+    .up-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .up-step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand-grad);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .up-step strong { display: block; font-size: 0.93rem; color: var(--ink-strong); margin-bottom: 2px; }
+    .up-step span { font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+
+    /* Interactive Dark Terminal / Editor Mockup */
+    .up-ide {
+      background: var(--obsidian);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(15, 23, 43, 0.22);
+      color: #e2e8f0;
+    }
+    .up-ide-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #0b1120;
+      border-bottom: 1px solid var(--obsidian-border);
+      flex-wrap: wrap;
+    }
+    .up-dots { display: flex; gap: 6px; }
+    .up-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .up-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .up-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .up-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .up-tab.active {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+    .up-ide-body {
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      min-height: 225px;
+    }
+    .up-log-line { margin-bottom: 6px; }
+    .c-muted { color: #64748b; }
+    .c-blue { color: #60a5fa; }
+    .c-amber { color: #fbbf24; }
+    .c-green { color: #34d399; }
+    .c-purple { color: #c084fc; }
+    .c-red { color: #f87171; }
+    .err-squiggle {
+      text-decoration: underline wavy #f85149;
+      text-underline-offset: 3px;
+      background: rgba(248, 81, 73, 0.14);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .code-row { display: flex; gap: 14px; }
+    .ln { width: 22px; text-align: right; color: #475569; user-select: none; flex-shrink: 0; }
+    .ln.err { color: #f87171; font-weight: 700; }
+
+    /* Bento Showcase */
+    .up-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 18px;
       margin-top: 28px;
     }
-    .up-card {
+    .bento-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
     }
-    .up-card h3 {
-      font-size: 1.04rem;
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    @media (max-width: 880px) {
+      .span-7, .span-5, .span-6, .span-12 { grid-column: span 12; }
+    }
+    .bento-dark {
+      background: linear-gradient(145deg, #0f172b 0%, #1e1b4b 100%);
+      border-color: #312e81;
+      color: #e2e8f0;
+    }
+    .bento-dark h3 { color: #fff; }
+    .bento-dark p { color: #cbd5e1; }
+    .bento-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--brand-blue);
+    }
+    .bento-dark .bento-tag {
+      background: rgba(167, 139, 250, 0.16);
+      color: #c4b5fd;
+    }
+    .bento-card h3 {
+      font-family: var(--display);
+      font-size: 1.18rem;
       font-weight: 700;
-      margin-bottom: 8px;
       color: var(--ink-strong);
+      margin-bottom: 6px;
     }
-    .up-card p {
-      font-size: 0.93rem;
+    .bento-card p { font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+    .diff-box {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
       line-height: 1.6;
-      color: var(--muted);
+      color: #cbd5e1;
     }
-    .up-note {
-      margin-top: 28px;
-      padding: 18px 22px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.65;
+    .diff-del { background: rgba(248, 81, 73, 0.16); color: #fca5a5; display: block; padding: 1px 6px; border-radius: 4px; }
+    .diff-add { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; display: block; padding: 1px 6px; border-radius: 4px; }
+
+    /* Interactive viewport toggle demo */
+    .vp-demo-wrap {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .vp-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .vp-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vp-btn.desktop { border-color: #60a5fa; color: #93c5fd; background: rgba(37, 99, 235, 0.2); }
+    .vp-frame {
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      transition: width 0.25s ease;
+      width: 210px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+    .vp-frame.is-desktop { width: 100%; }
+    .vp-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
+    .vp-frame.is-desktop .vp-grid { grid-template-columns: repeat(3, 1fr); }
+    .vp-mini { background: #1e293b; border-radius: 6px; padding: 6px; text-align: center; color: #93c5fd; }
+
+    .up-cli-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      width: fit-content;
     }
   </style>
 </head>
@@ -105,57 +373,179 @@
   <main>
     <section class="up-hero">
       <div class="wrap">
-        <span class="up-badge">Upcoming Release · v1.43.4 (Coming Very Soon)</span>
-        <h1>Upcoming v1.43.4 Features &amp; Autonomous AI</h1>
+        <span class="up-pill"><span class="up-dot"></span> Next Major Release · v1.43.4 (Coming Very Soon)</span>
+        <h1>Self-Healing AI Coding on <span class="up-grad-text">Mobile</span>.</h1>
         <p class="up-lead">
-          <strong>v1.43.1</strong> is live on Indus Appstore &amp; QR download, and <strong>v1.43.2</strong> is available early on GitHub Releases (pending Indus Appstore review). Our next major release <strong>v1.43.4</strong> brings a self-healing <strong>Autonomous AI Coding Agent</strong>, <strong>Native OpenCode CLI</strong>, and <strong>Real-Time Red-Line Error Detection</strong>.
+          <strong>v1.43.4</strong> turns CodeEditor IDE into an autonomous mobile coding workspace — where the AI writes code first, auto-detects missing compilers, runs &amp; verifies output in its own terminal, catches syntax mistakes live with red squiggles, and previews responsive websites at 1280px.
         </p>
-        <div class="up-note" style="margin-top: 18px;">
-          <strong>Release Status:</strong> <code>v1.43.4</code> is complete and coming very soon (not yet publicly released). It will launch once our Indus Appstore release pipeline catches up.
+        <div class="up-timeline">
+          <span class="up-stage is-live">● v1.43.1 Live (Indus Appstore &amp; QR)</span>
+          <span class="up-arrow">→</span>
+          <span class="up-stage">v1.43.2 Early APK (GitHub Releases)</span>
+          <span class="up-arrow">→</span>
+          <span class="up-stage is-next">✦ v1.43.4 Coming Very Soon</span>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Showcase 1: Interactive Autonomous AI Flow -->
+    <section class="up-showcase">
+      <div class="wrap up-split">
+        <div>
+          <div class="up-kicker">01 · Autonomous AI Agent</div>
+          <h2>Write-First, Auto-Install &amp; Self-Heal Loop</h2>
+          <p class="up-split-desc">
+            No manual setup headaches. Just give a prompt — the AI Agent follows the exact natural IDE workflow across all <strong>43 offline languages</strong> and web projects.
+          </p>
+          <div class="up-steps">
+            <div class="up-step">
+              <span class="up-step-num">1</span>
+              <div>
+                <strong>Writes Clean Code First</strong>
+                <span>Creates folders &amp; files directly inside your workspace, and auto-closes Editor Tabs if a file is deleted.</span>
+              </div>
+            </div>
+            <div class="up-step">
+              <span class="up-step-num">2</span>
+              <div>
+                <strong>Auto-Detects Missing Linux &amp; Compilers</strong>
+                <span>When running the file, the IDE detects if Linux or a toolchain (Java, C++, Python, Rust...) is missing and installs it automatically.</span>
+              </div>
+            </div>
+            <div class="up-step">
+              <span class="up-step-num">3</span>
+              <div>
+                <strong>Dedicated AI Terminal &amp; Auto-Fix</strong>
+                <span>Shows live execution in the AI Terminal, verifies exit code <code>0</code>, and automatically fixes &amp; re-runs if any error appears.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="up-ide">
+          <div class="up-ide-bar">
+            <div class="up-dots">
+              <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
+            </div>
+            <div class="up-tabs" id="ai-demo-tabs">
+              <button class="up-tab active" data-demo="java">Main.java</button>
+              <button class="up-tab" data-demo="cpp">main.cpp</button>
+              <button class="up-tab" data-demo="py">app.py</button>
+              <button class="up-tab" data-demo="web">index.html</button>
+            </div>
+          </div>
+          <div class="up-ide-body" id="ai-demo-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase 2: Interactive Red-Line Error Analyzer -->
+    <section class="up-showcase alt">
+      <div class="wrap up-split">
+        <div class="up-ide">
+          <div class="up-ide-bar">
+            <div class="up-dots">
+              <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
+            </div>
+            <div class="up-tabs" id="err-demo-tabs">
+              <button class="up-tab active" data-err="html">index.html</button>
+              <button class="up-tab" data-err="css">style.css</button>
+              <button class="up-tab" data-err="java">Main.java</button>
+              <button class="up-tab" data-err="py">app.py</button>
+            </div>
+          </div>
+          <div class="up-ide-body" id="err-demo-body"></div>
+        </div>
+
+        <div>
+          <div class="up-kicker">02 · Live SyntaxErrorAnalyzer</div>
+          <h2>VS Code-Style Red Squiggles Before You Run</h2>
+          <p class="up-split-desc">
+            As soon as you type, paste, or switch editor tabs, our on-device analyzer flags broken lines with a <strong>red wavy underline</strong> and <strong>red line numbers</strong> — catching even tiny mistakes.
+          </p>
+          <div class="up-steps">
+            <div class="up-step">
+              <span class="up-step-num">✓</span>
+              <div>
+                <strong>HTML &amp; CSS Aware</strong>
+                <span>Catches unclosed or mismatched <code>&lt;div&gt;...&lt;/span&gt;</code> tags, unclosed quotes, missing CSS semicolons <code>;</code>, and missing colons <code>:</code>.</span>
+              </div>
+            </div>
+            <div class="up-step">
+              <span class="up-step-num">✓</span>
+              <div>
+                <strong>Missing Commas, Colons &amp; Semicolons</strong>
+                <span>Flags missing <code>,</code> in JSON/JS/Python arrays &amp; objects, missing <code>:</code> on Python blocks, and missing <code>;</code> in Java/C/C++.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase 3: Bento Grid -->
+    <section class="up-showcase">
       <div class="wrap">
-        <div class="up-grid">
-          <article class="up-card">
-            <h3>Autonomous AI Agent (Write-First &amp; Auto-Run)</h3>
-            <p>Ask the AI to write C, C++, Java, Python, or any of the <strong>43 offline languages</strong>: it writes the file first, automatically detects and installs the Linux environment or missing compiler toolchain, runs the code in a dedicated <strong>AI Terminal</strong>, and fixes errors until exit code <code>0</code>.</p>
-          </article>
-          <article class="up-card">
-            <h3>Full Workspace &amp; Editor Tab Sync</h3>
-            <p>The AI Agent can create folders, read, write, edit, and delete workspace files safely inside your project sandbox. When AI deletes a file, it is automatically removed from both File Explorer and the top <strong>Editor Tabs</strong>.</p>
-          </article>
-          <article class="up-card">
-            <h3>Instant Website Builder &amp; 1280px Preview</h3>
-            <p>Tell the AI to build an HTML/CSS/JS site and it opens directly in the built-in <code>:8080</code> Offline Web Sandbox — complete with a genuine <strong>Mobile vs Desktop 1280px</strong> viewport toggle and <strong>Pro DevTools Console</strong> (<code>fetch</code>/<code>XHR</code> + JS error tracking).</p>
-          </article>
-          <article class="up-card">
-            <h3>Native OpenCode CLI (v1.3.1)</h3>
-            <p>Lightweight native Python 3 <strong>OpenCode CLI</strong> with Android download progress dialog, instant Python-free version check, and <strong>Fix Bugs &amp; Verify Run</strong> — scanning project files to fix real syntax, compiler, and logic bugs automatically.</p>
-          </article>
-          <article class="up-card">
-            <h3>Real-Time Red-Line Error Analyzer</h3>
-            <p>VS Code-style red wavy underlines and red line numbers as you type, paste, or switch tabs — catching missing <code>;</code>, <code>,</code>, <code>:</code>, mismatched HTML tags, and bracket/string errors across <strong>HTML, CSS, JS/TS, Python, JSON, and C/C++/Java</strong>.</p>
-          </article>
-          <article class="up-card">
-            <h3>Git Visual Diff Viewer</h3>
-            <p>Tap any modified file in the GitHub Working Tree before committing to inspect color-coded <strong>green (+)</strong> and <strong>red (-)</strong> line-by-line diffs directly inside the IDE.</p>
-          </article>
-          <article class="up-card">
-            <h3>Lean ~3.44 MB Build &amp; 43-Language Polish</h3>
-            <p>Removed unused bloat to keep the APK ultra-lightweight (~3.44 MB), fixed empty starter file creation from the 43-language picker, and synced theme accents across all open tabs.</p>
-          </article>
-        </div>
+        <div class="up-kicker">03 · Pro Developer Toolkit</div>
+        <h2 style="font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;color:var(--ink-strong);">Built for Speed, Safety &amp; Zero Bloat</h2>
 
-        <div class="up-note" style="margin-bottom: 16px;">
-          <strong>Official Mobile Scope:</strong> 43 offline programming languages &amp; compilers on Android (<code>aarch64</code>) + built-in Offline Web Sandbox (<code>:8080</code> HTML5, CSS3, JavaScript ES2024 + Pro DevTools Console).
-        </div>
+        <div class="up-bento">
+          <article class="bento-card bento-dark span-7">
+            <div>
+              <span class="bento-tag">OpenCode CLI · v1.3.1</span>
+              <h3 style="margin-top:12px;">Native Python 3 OpenCode Agent</h3>
+              <p>Install the lightweight native OpenCode CLI in 1 tap with a smooth Android progress dialog and instant Python-free version check. Scan project files, fix real compiler/syntax/logic bugs, and verify clean execution automatically.</p>
+            </div>
+            <div class="up-cli-chip">🐞 Fix Bugs &amp; Verify Run &nbsp;·&nbsp; Clean Exit 0</div>
+          </article>
 
-        <div class="up-note">
-          <strong>Current Live &amp; Early Releases:</strong> <code>v1.43.1</code> is live on <strong>Indus Appstore</strong> and the official website QR download. <code>v1.43.2</code> is available for early download on <a href="https://github.com/raj40870-pixel/CodeEditor-IDE/releases/tag/apk" target="_blank" rel="noopener noreferrer">GitHub Releases</a> (pending Indus Appstore review).<br />
-          <strong>Next Release (v1.43.4):</strong> Coming very soon with all Autonomous AI Agent, OpenCode CLI, Real-Time Error Detection, and Git Visual Diff upgrades listed above.
+          <article class="bento-card span-5">
+            <div>
+              <span class="bento-tag">Web Sandbox :8080</span>
+              <h3 style="margin-top:12px;">True 1280px Desktop Toggle</h3>
+              <p>Switch between <strong>Mobile</strong> and <strong>Desktop 1280px</strong> viewport rendering inside the Offline Web Sandbox, alongside the Pro DevTools Console.</p>
+            </div>
+            <div class="vp-demo-wrap">
+              <div class="vp-toolbar">
+                <span>Preview Mode</span>
+                <button class="vp-btn" id="vp-toggle-btn">Mobile (Tap to Switch)</button>
+              </div>
+              <div class="vp-frame" id="vp-frame">
+                <div style="color:#6ee7b7;font-weight:600;">127.0.0.1:8080/index.html</div>
+                <div class="vp-grid">
+                  <div class="vp-mini">Hero</div>
+                  <div class="vp-mini">Cards</div>
+                  <div class="vp-mini">Footer</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <div>
+              <span class="bento-tag">Git &amp; GitHub UI</span>
+              <h3 style="margin-top:12px;">Git Visual Diff Viewer</h3>
+              <p>Tap any modified file in the GitHub Working Tree before committing to inspect line-by-line changes with clear green additions and red deletions.</p>
+            </div>
+            <div class="diff-box">
+              <span class="c-muted">@@ -14,3 +14,4 @@ MainActivity.java</span>
+              <span class="diff-del">- webView.setInitialScale(65);</span>
+              <span class="diff-add">+ m.content = 'width=1280';</span>
+              <span class="diff-add">+ tvVpPill.setText("Desktop 1280px");</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <div>
+              <span class="bento-tag">Lean ~3.44 MB APK</span>
+              <h3 style="margin-top:12px;">43 Offline Languages &amp; Tab Sync</h3>
+              <p>Streamlined core APK with zero bloated starters, instant Hello-World templates from the 43-language picker, and automatic Editor Tab cleanup whenever the AI deletes a file.</p>
+            </div>
+            <div class="diff-box" style="color:#93c5fd;">
+              <div>✓ 43 Offline Languages (aarch64) &nbsp;·&nbsp; ✓ Zero Root</div>
+              <div style="color:#34d399;margin-top:4px;">✓ Release Status: v1.43.1 Live · v1.43.2 Early on GitHub · v1.43.4 Coming Very Soon</div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -203,6 +593,109 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=25"></script>
+  <script src="js/main.js?v=34"></script>
+  <script>
+    (function () {
+      var aiDemos = {
+        java: [
+          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Write Inheritance demo in Java and run it"</div>',
+          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → Main.java (34 lines written)</div>',
+          '<div class="up-log-line"><span class="c-amber">2. run_project_file</span> → Linux OK · Java missing → ⬇ Auto-installing OpenJDK 21...</div>',
+          '<div class="up-log-line"><span class="c-green">3. AI Terminal:</span> $ javac Main.java &amp;&amp; java Main</div>',
+          '<div class="up-log-line">Dog barks! Inheritance verified.</div>',
+          '<div class="up-log-line"><span class="c-green">[⚡ Finished | Exit code 0]</span></div>'
+        ].join(''),
+        cpp: [
+          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Create a C++ binary search program and test it"</div>',
+          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → main.cpp (28 lines written)</div>',
+          '<div class="up-log-line"><span class="c-amber">2. run_project_file</span> → Detecting clang++ toolchain... Ready!</div>',
+          '<div class="up-log-line"><span class="c-green">3. AI Terminal:</span> $ clang++ main.cpp -o main.out &amp;&amp; ./main.out</div>',
+          '<div class="up-log-line">Target 42 found at index 3</div>',
+          '<div class="up-log-line"><span class="c-green">[⚡ Finished | Exit code 0]</span></div>'
+        ].join(''),
+        py: [
+          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Write a Python script, test it, and clean up temp.py"</div>',
+          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → app.py &amp; temp.py</div>',
+          '<div class="up-log-line"><span class="c-green">2. AI Terminal:</span> $ python3 app.py → Prime numbers: [2, 3, 5, 7, 11]</div>',
+          '<div class="up-log-line"><span class="c-amber">3. delete_file</span> → temp.py deleted (Explorer &amp; Editor Tab auto-closed)</div>',
+          '<div class="up-log-line"><span class="c-green">[⚡ Finished | Exit code 0]</span></div>'
+        ].join(''),
+        web: [
+          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Design a responsive portfolio site and preview it"</div>',
+          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → index.html, style.css, script.js</div>',
+          '<div class="up-log-line"><span class="c-green">2. open_web_preview</span> → Offline Sandbox live at :8080/index.html</div>',
+          '<div class="up-log-line"><span class="c-amber">3. Viewport Check:</span> Mobile &amp; Desktop 1280px verified · 0 JS errors</div>',
+          '<div class="up-log-line"><span class="c-green">[⚡ Live Preview Opened]</span></div>'
+        ].join('')
+      };
+
+      var errDemos = {
+        html: [
+          '<div class="code-row"><span class="ln">1</span><span>&lt;div class="card"&gt;</span></div>',
+          '<div class="code-row"><span class="ln err">2</span><span>  &lt;p&gt;Hello World<span class="err-squiggle">&lt;/span&gt;</span></span></div>',
+          '<div class="code-row"><span class="ln">3</span><span>&lt;/div&gt;</span></div>',
+          '<div class="up-log-line c-red" style="margin-top:14px;">⚠ Line 2: Mismatched closing tag &lt;/span&gt; (expected &lt;/p&gt;)</div>'
+        ].join(''),
+        css: [
+          '<div class="code-row"><span class="ln">1</span><span>.hero-title {</span></div>',
+          '<div class="code-row"><span class="ln err">2</span><span>  <span class="err-squiggle">color: #2563eb</span></span></div>',
+          '<div class="code-row"><span class="ln">3</span><span>  font-size: 24px;</span></div>',
+          '<div class="code-row"><span class="ln err">4</span><span>  <span class="err-squiggle">margin 12px;</span></span></div>',
+          '<div class="code-row"><span class="ln">5</span><span>}</span></div>',
+          '<div class="up-log-line c-red" style="margin-top:12px;">⚠ Line 2: Missing semicolon ; · Line 4: Missing colon :</div>'
+        ].join(''),
+        java: [
+          '<div class="code-row"><span class="ln err">1</span><span><span class="err-squiggle">package com.demo</span></span></div>',
+          '<div class="code-row"><span class="ln">2</span><span>public class Main {</span></div>',
+          '<div class="code-row"><span class="ln err">3</span><span>  <span class="err-squiggle">System.out.println("Hi")</span></span></div>',
+          '<div class="code-row"><span class="ln">4</span><span>}</span></div>',
+          '<div class="up-log-line c-red" style="margin-top:14px;">⚠ Lines 1 &amp; 3: Missing semicolon ;</div>'
+        ].join(''),
+        py: [
+          '<div class="code-row"><span class="ln err">1</span><span><span class="err-squiggle">def greet(name)</span></span></div>',
+          '<div class="code-row"><span class="ln">2</span><span>    items = [</span></div>',
+          '<div class="code-row"><span class="ln err">3</span><span>        <span class="err-squiggle">"HTML"</span></span></div>',
+          '<div class="code-row"><span class="ln">4</span><span>        "CSS"</span></div>',
+          '<div class="code-row"><span class="ln">5</span><span>    ]</span></div>',
+          '<div class="up-log-line c-red" style="margin-top:12px;">⚠ Line 1: Missing colon : · Line 3: Missing comma ,</div>'
+        ].join('')
+      };
+
+      function bindTabs(barId, bodyId, map) {
+        var bar = document.getElementById(barId);
+        var body = document.getElementById(bodyId);
+        if (!bar || !body) return;
+        var btns = bar.querySelectorAll('.up-tab');
+        function show(key) {
+          body.innerHTML = map[key] || '';
+          btns.forEach(function (b) {
+            var k = b.getAttribute('data-demo') || b.getAttribute('data-err');
+            b.classList.toggle('active', k === key);
+          });
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            show(b.getAttribute('data-demo') || b.getAttribute('data-err'));
+          });
+        });
+        show(btns[0].getAttribute('data-demo') || btns[0].getAttribute('data-err'));
+      }
+
+      bindTabs('ai-demo-tabs', 'ai-demo-body', aiDemos);
+      bindTabs('err-demo-tabs', 'err-demo-body', errDemos);
+
+      var vpBtn = document.getElementById('vp-toggle-btn');
+      var vpFrame = document.getElementById('vp-frame');
+      if (vpBtn && vpFrame) {
+        var isDesktop = false;
+        vpBtn.addEventListener('click', function () {
+          isDesktop = !isDesktop;
+          vpFrame.classList.toggle('is-desktop', isDesktop);
+          vpBtn.classList.toggle('desktop', isDesktop);
+          vpBtn.textContent = isDesktop ? 'Desktop 1280px' : 'Mobile (Tap to Switch)';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
