@@ -132,6 +132,45 @@
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
       display: block;
     }
+    .up-shot-pair {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+    .up-shot-pair figure { margin: 0; text-align: center; }
+    .up-shot-pair img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      display: block;
+    }
+    .up-shot-pair figcaption {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    @media (max-width: 640px) {
+      .up-shot-pair { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
+    }
+    .up-diff-card {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+    .up-diff-hdr { color: #94a3b8; border-bottom: 1px solid #1e293b; padding-bottom: 6px; margin-bottom: 8px; font-weight: 600; }
+    .up-diff-del { display: block; background: rgba(248, 81, 73, 0.18); color: #fca5a5; padding: 1px 6px; border-radius: 4px; }
+    .up-diff-add { display: block; background: rgba(52, 211, 153, 0.18); color: #6ee7b7; padding: 1px 6px; border-radius: 4px; }
   </style>
 </head>
 <body>
@@ -186,13 +225,13 @@
           </ul>
         </div>
         <div class="up-shot">
-          <img src="assets/images/v1432-code-editor.jpg" alt="CodeEditor IDE Real-Time Code Editor" loading="lazy" />
+          <img src="assets/images/v1434-red-line-errors.jpg" alt="Real-Time Red Wavy Error Underlines in CodeEditor IDE" loading="lazy" />
         </div>
       </article>
 
       <article class="up-feature rev">
         <div class="up-shot">
-          <img src="assets/images/v1432-ai-assistant.jpg" alt="CodeEditor IDE Assistant and Terminal Flow" loading="lazy" />
+          <img src="assets/images/v1434-cpp-ai-output.jpg" alt="CodeEditor IDE C++ Execution Output Exit Code 0" loading="lazy" />
         </div>
         <div>
           <span class="up-tag">02 · Coding Workflow</span>
@@ -205,31 +244,42 @@
         </div>
       </article>
 
-      <article class="up-feature">
+      <article class="up-feature" style="grid-template-columns:1fr;">
         <div>
           <span class="up-tag">03 · Web Development (HTML5, CSS3 &amp; JavaScript)</span>
           <h2>Multi-File Web Development &amp; 1280px Sandbox</h2>
           <p>Build complete multi-file websites (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>) manually or via the assistant and test them offline on your phone.</p>
-          <ul class="up-how">
+          <ul class="up-how" style="margin-bottom:18px;">
             <li><strong>How it works:</strong> Projects serve locally on <code>127.0.0.1:8080</code> (<code>LocalWebServer</code>) with zero Python setup needed.</li>
             <li><strong>1280px Desktop Toggle &amp; DevTools:</strong> Switch between <strong>Mobile</strong> and <strong>Desktop 1280px</strong> (injects a 1280px viewport for genuine desktop layout rendering) and inspect <code>fetch</code>/<code>XHR</code> network logs, JS runtime errors, and HTML source in the Pro DevTools Console.</li>
           </ul>
-        </div>
-        <div class="up-shot">
-          <img src="assets/images/v1432-devtools-preview.jpg" alt="Offline Web Sandbox and Pro DevTools Preview" loading="lazy" />
+          <div class="up-shot-pair">
+            <figure>
+              <img src="assets/images/v1434-web-ai-files.jpg" alt="Multi-file HTML CSS JS creation" loading="lazy" />
+              <figcaption>1. Multi-File HTML / CSS / JS</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/images/v1434-web-mobile.jpg" alt="Mobile Viewport Preview :8080" loading="lazy" />
+              <figcaption>2. Mobile Preview (:8080)</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/images/v1434-web-desktop-1280.jpg" alt="Desktop 1280px Viewport Preview" loading="lazy" />
+              <figcaption>3. Desktop 1280px Toggle</figcaption>
+            </figure>
+          </div>
         </div>
       </article>
 
       <article class="up-feature rev">
         <div class="up-shot">
-          <img src="assets/images/v1432-tools-menu.jpg" alt="OpenCode CLI Tools Menu" loading="lazy" />
+          <img src="assets/images/v1434-opencode-menu.jpg" alt="OpenCode CLI Agent Option in CodeEditor IDE Menu" loading="lazy" />
         </div>
         <div>
           <span class="up-tag">04 · Terminal Agent</span>
           <h2>Native OpenCode CLI (v1.3.1)</h2>
           <p>A lightweight, native Python 3 OpenCode CLI built to run cleanly inside the Termux Linux environment without heavy dependencies.</p>
           <ul class="up-how">
-            <li><strong>How it works:</strong> Installs from the Tools menu with an Android download progress dialog and includes an instant Python-free version check.</li>
+            <li><strong>How it works:</strong> Installs from the menu (<strong>OpenCode CLI Agent</strong>) with an Android download progress dialog and includes an instant Python-free version check.</li>
             <li><strong>Fix Bugs &amp; Verify Run:</strong> Scans project files, fixes real syntax, compiler, or logic errors, and verifies a clean exit code <code>0</code> run.</li>
           </ul>
         </div>
@@ -245,8 +295,12 @@
             <li><strong>Lean &amp; Polished:</strong> Unused starter bloat has been removed to keep the APK lightweight (~3.44 MB), and creating files from the 43-language picker now populates proper starter templates cleanly.</li>
           </ul>
         </div>
-        <div class="up-shot">
-          <img src="assets/images/v1432-git-sync.jpg" alt="GitHub Working Tree and Visual Diff" loading="lazy" />
+        <div class="up-diff-card" aria-label="Git Visual Diff Preview">
+          <div class="up-diff-hdr">Git Visual Diff · MainActivity.java</div>
+          <div>@@ -2582,3 +2582,4 @@</div>
+          <span class="up-diff-del">- webView.setInitialScale(65);</span>
+          <span class="up-diff-add">+ m.content = 'width=1280';</span>
+          <span class="up-diff-add">+ tvVpPill.setText("Desktop 1280px");</span>
         </div>
       </article>
     </section>
