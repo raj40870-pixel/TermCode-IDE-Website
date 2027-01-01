@@ -90,6 +90,24 @@
     .up-stage.is-live { border-color: rgba(5, 150, 105, 0.35); background: var(--emerald-soft); color: var(--emerald-dark); }
     .up-stage.is-next { border-color: var(--border-accent); background: var(--brand-grad-soft); color: var(--brand-violet); }
     .up-arrow { color: var(--muted-light); font-weight: 700; }
+    .up-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .up-spec {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    .up-spec strong { color: var(--ink-strong); }
 
     /* Showcase split sections */
     .up-showcase { padding: clamp(44px, 5.5vw, 72px) 0; border-bottom: 1px solid var(--border); }
@@ -373,10 +391,10 @@
   <main>
     <section class="up-hero">
       <div class="wrap">
-        <span class="up-pill"><span class="up-dot"></span> Next Major Release · v1.43.4 (Coming Very Soon)</span>
-        <h1>Self-Healing AI Coding on <span class="up-grad-text">Mobile</span>.</h1>
+        <span class="up-pill"><span class="up-dot"></span> Upcoming Update · v1.43.4 (Coming Soon)</span>
+        <h1>Built for Real Coding. Coming in <span class="up-grad-text">v1.43.4</span>.</h1>
         <p class="up-lead">
-          <strong>v1.43.4</strong> turns CodeEditor IDE into an autonomous mobile coding workspace — where the AI writes code first, auto-detects missing compilers, runs &amp; verifies output in its own terminal, catches syntax mistakes live with red squiggles, and previews responsive websites at 1280px.
+          Our next update focuses on practical day-to-day coding on Android: live red-line syntax checks while you type, an AI assistant that writes and runs 43 offline languages + HTML/CSS/JS websites, native OpenCode CLI bug-fixing, Git visual diffs, and a true 1280px Web Sandbox.
         </p>
         <div class="up-timeline">
           <span class="up-stage is-live">● v1.43.1 Live (Indus Appstore &amp; QR)</span>
@@ -384,6 +402,13 @@
           <span class="up-stage">v1.43.2 Early APK (GitHub Releases)</span>
           <span class="up-arrow">→</span>
           <span class="up-stage is-next">✦ v1.43.4 Coming Very Soon</span>
+        </div>
+        <div class="up-specs">
+          <span class="up-spec"><strong>43</strong> Offline Languages</span>
+          <span class="up-spec"><strong>HTML / CSS / JS</strong> :8080 Sandbox</span>
+          <span class="up-spec"><strong>OpenCode CLI</strong> v1.3.1</span>
+          <span class="up-spec"><strong>~3.44 MB</strong> Lean APK</span>
+          <span class="up-spec"><strong>Zero Root</strong> aarch64</span>
         </div>
       </div>
     </section>
