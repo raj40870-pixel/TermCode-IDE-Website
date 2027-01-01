@@ -233,6 +233,77 @@
     .code-row { display: flex; gap: 14px; }
     .ln { width: 22px; text-align: right; color: #475569; user-select: none; flex-shrink: 0; }
     .ln.err { color: #f87171; font-weight: 700; }
+    .up-run-btn {
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .up-run-btn:hover { background: rgba(16, 185, 129, 0.28); }
+    .up-prog-track {
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 10px;
+    }
+    .up-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.25s ease;
+    }
+    .live-ed-wrap {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .live-gutter {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      text-align: right;
+      color: #475569;
+      user-select: none;
+    }
+    .live-gutter div.is-err { color: #f87171; font-weight: 700; }
+    .live-ta {
+      width: 100%;
+      min-height: 126px;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .live-err-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .live-err-bar.has-err { background: rgba(248, 81, 73, 0.14); border: 1px solid rgba(248, 81, 73, 0.35); color: #fca5a5; }
+    .live-err-bar.is-ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7; }
 
     /* Bento Showcase */
     .up-bento {
@@ -457,6 +528,7 @@
               <button class="up-tab" data-demo="cpp">main.cpp</button>
               <button class="up-tab" data-demo="py">app.py</button>
               <button class="up-tab" data-demo="web">HTML / CSS / JS</button>
+              <button class="up-run-btn" id="ai-replay-btn">▶ Replay</button>
             </div>
           </div>
           <div class="up-ide-body" id="ai-demo-body"></div>
@@ -477,9 +549,17 @@
               <button class="up-tab" data-err="css">style.css</button>
               <button class="up-tab" data-err="java">Main.java</button>
               <button class="up-tab" data-err="py">app.py</button>
+              <button class="up-run-btn" id="err-fix-btn">✨ Auto-Fix</button>
             </div>
           </div>
-          <div class="up-ide-body" id="err-demo-body"></div>
+          <div class="up-ide-body">
+            <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:8px;">Try editing the code below (delete a <code>;</code>, <code>:</code>, or tag) — live check runs as you type:</div>
+            <div class="live-ed-wrap">
+              <div class="live-gutter" id="live-gutter"></div>
+              <textarea class="live-ta" id="live-ta" spellcheck="false"></textarea>
+            </div>
+            <div class="live-err-bar has-err" id="live-err-bar"></div>
+          </div>
         </div>
 
         <div>
@@ -621,93 +701,218 @@
   <script src="js/main.js?v=34"></script>
   <script>
     (function () {
-      var aiDemos = {
-        java: [
-          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Write Inheritance demo in Java and run it"</div>',
-          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → Main.java (34 lines written)</div>',
-          '<div class="up-log-line"><span class="c-amber">2. run_project_file</span> → Linux OK · Java missing → ⬇ Auto-installing OpenJDK 21...</div>',
-          '<div class="up-log-line"><span class="c-green">3. AI Terminal:</span> $ javac Main.java &amp;&amp; java Main</div>',
-          '<div class="up-log-line">Dog barks! Inheritance verified.</div>',
-          '<div class="up-log-line"><span class="c-green">[⚡ Finished | Exit code 0]</span></div>'
-        ].join(''),
-        cpp: [
-          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Create a C++ binary search program and test it"</div>',
-          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → main.cpp (28 lines written)</div>',
-          '<div class="up-log-line"><span class="c-amber">2. run_project_file</span> → Detecting clang++ toolchain... Ready!</div>',
-          '<div class="up-log-line"><span class="c-green">3. AI Terminal:</span> $ clang++ main.cpp -o main.out &amp;&amp; ./main.out</div>',
-          '<div class="up-log-line">Target 42 found at index 3</div>',
-          '<div class="up-log-line"><span class="c-green">[⚡ Finished | Exit code 0]</span></div>'
-        ].join(''),
-        py: [
-          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Write a Python script, test it, and clean up temp.py"</div>',
-          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → app.py &amp; temp.py</div>',
-          '<div class="up-log-line"><span class="c-green">2. AI Terminal:</span> $ python3 app.py → Prime numbers: [2, 3, 5, 7, 11]</div>',
-          '<div class="up-log-line"><span class="c-amber">3. delete_file</span> → temp.py deleted (Explorer &amp; Editor Tab auto-closed)</div>',
-          '<div class="up-log-line"><span class="c-green">[⚡ Finished | Exit code 0]</span></div>'
-        ].join(''),
-        web: [
-          '<div class="up-log-line"><span class="c-purple">AI Prompt:</span> "Build a modern HTML, CSS &amp; JS website and preview it"</div>',
-          '<div class="up-log-line"><span class="c-blue">1. write_file</span> → index.html + css/style.css + js/app.js</div>',
-          '<div class="up-log-line"><span class="c-amber">2. SyntaxErrorAnalyzer</span> → HTML, CSS &amp; JS verified (0 red-line errors)</div>',
-          '<div class="up-log-line"><span class="c-green">3. open_web_preview</span> → Live at :8080/index.html (DevTools + 1280px Desktop)</div>',
-          '<div class="up-log-line"><span class="c-green">[⚡ Website Live | Mobile &amp; Desktop Ready]</span></div>'
-        ].join('')
+      var aiFlows = {
+        java: {
+          prompt: 'AI Prompt: "Write Inheritance demo in Java and run it"',
+          steps: [
+            { html: '<span class="c-blue">1. write_file</span> → Main.java (34 lines written)', delay: 220 },
+            { html: '<span class="c-amber">2. run_project_file</span> → Linux OK · Java missing → ⬇ Auto-installing OpenJDK 21...', delay: 420, progress: true },
+            { html: '<span class="c-green">3. AI Terminal:</span> $ javac Main.java &amp;&amp; java Main', delay: 480 },
+            { html: 'Dog barks! Inheritance verified.', delay: 300 },
+            { html: '<span class="c-green">[⚡ Finished | Exit code 0]</span>', delay: 220 }
+          ]
+        },
+        cpp: {
+          prompt: 'AI Prompt: "Create a C++ binary search program and test it"',
+          steps: [
+            { html: '<span class="c-blue">1. write_file</span> → main.cpp (28 lines written)', delay: 220 },
+            { html: '<span class="c-amber">2. run_project_file</span> → Checking clang++ toolchain... Ready!', delay: 380, progress: true },
+            { html: '<span class="c-green">3. AI Terminal:</span> $ clang++ main.cpp -o main.out &amp;&amp; ./main.out', delay: 450 },
+            { html: 'Target 42 found at index 3', delay: 280 },
+            { html: '<span class="c-green">[⚡ Finished | Exit code 0]</span>', delay: 220 }
+          ]
+        },
+        py: {
+          prompt: 'AI Prompt: "Write a Python script, test it, and clean up temp.py"',
+          steps: [
+            { html: '<span class="c-blue">1. write_file</span> → app.py &amp; temp.py', delay: 220 },
+            { html: '<span class="c-green">2. AI Terminal:</span> $ python3 app.py → Prime numbers: [2, 3, 5, 7, 11]', delay: 420 },
+            { html: '<span class="c-amber">3. delete_file</span> → temp.py deleted (Explorer &amp; Editor Tab auto-closed)', delay: 350 },
+            { html: '<span class="c-green">[⚡ Finished | Exit code 0]</span>', delay: 220 }
+          ]
+        },
+        web: {
+          prompt: 'AI Prompt: "Build a modern HTML, CSS &amp; JS website and preview it"',
+          steps: [
+            { html: '<span class="c-blue">1. write_file</span> → index.html + css/style.css + js/app.js', delay: 240 },
+            { html: '<span class="c-amber">2. SyntaxErrorAnalyzer</span> → HTML, CSS &amp; JS verified (0 red-line errors)', delay: 380 },
+            { html: '<span class="c-green">3. open_web_preview</span> → Live at :8080/index.html (DevTools + 1280px Desktop)', delay: 400 },
+            { html: '<span class="c-green">[⚡ Website Live | Mobile &amp; Desktop Ready]</span>', delay: 220 }
+          ]
+        }
       };
 
-      var errDemos = {
-        html: [
-          '<div class="code-row"><span class="ln">1</span><span>&lt;div class="card"&gt;</span></div>',
-          '<div class="code-row"><span class="ln err">2</span><span>  &lt;p&gt;Hello World<span class="err-squiggle">&lt;/span&gt;</span></span></div>',
-          '<div class="code-row"><span class="ln">3</span><span>&lt;/div&gt;</span></div>',
-          '<div class="up-log-line c-red" style="margin-top:14px;">⚠ Line 2: Mismatched closing tag &lt;/span&gt; (expected &lt;/p&gt;)</div>'
-        ].join(''),
-        css: [
-          '<div class="code-row"><span class="ln">1</span><span>.hero-title {</span></div>',
-          '<div class="code-row"><span class="ln err">2</span><span>  <span class="err-squiggle">color: #2563eb</span></span></div>',
-          '<div class="code-row"><span class="ln">3</span><span>  font-size: 24px;</span></div>',
-          '<div class="code-row"><span class="ln err">4</span><span>  <span class="err-squiggle">margin 12px;</span></span></div>',
-          '<div class="code-row"><span class="ln">5</span><span>}</span></div>',
-          '<div class="up-log-line c-red" style="margin-top:12px;">⚠ Line 2: Missing semicolon ; · Line 4: Missing colon :</div>'
-        ].join(''),
-        java: [
-          '<div class="code-row"><span class="ln err">1</span><span><span class="err-squiggle">package com.demo</span></span></div>',
-          '<div class="code-row"><span class="ln">2</span><span>public class Main {</span></div>',
-          '<div class="code-row"><span class="ln err">3</span><span>  <span class="err-squiggle">System.out.println("Hi")</span></span></div>',
-          '<div class="code-row"><span class="ln">4</span><span>}</span></div>',
-          '<div class="up-log-line c-red" style="margin-top:14px;">⚠ Lines 1 &amp; 3: Missing semicolon ;</div>'
-        ].join(''),
-        py: [
-          '<div class="code-row"><span class="ln err">1</span><span><span class="err-squiggle">def greet(name)</span></span></div>',
-          '<div class="code-row"><span class="ln">2</span><span>    items = [</span></div>',
-          '<div class="code-row"><span class="ln err">3</span><span>        <span class="err-squiggle">"HTML"</span></span></div>',
-          '<div class="code-row"><span class="ln">4</span><span>        "CSS"</span></div>',
-          '<div class="code-row"><span class="ln">5</span><span>    ]</span></div>',
-          '<div class="up-log-line c-red" style="margin-top:12px;">⚠ Line 1: Missing colon : · Line 3: Missing comma ,</div>'
-        ].join('')
-      };
+      var aiBody = document.getElementById('ai-demo-body');
+      var aiBar = document.getElementById('ai-demo-tabs');
+      var replayBtn = document.getElementById('ai-replay-btn');
+      var currentAiKey = 'java';
+      var aiTimers = [];
 
-      function bindTabs(barId, bodyId, map) {
-        var bar = document.getElementById(barId);
-        var body = document.getElementById(bodyId);
-        if (!bar || !body) return;
-        var btns = bar.querySelectorAll('.up-tab');
-        function show(key) {
-          body.innerHTML = map[key] || '';
-          btns.forEach(function (b) {
-            var k = b.getAttribute('data-demo') || b.getAttribute('data-err');
-            b.classList.toggle('active', k === key);
+      function playAiFlow(key) {
+        currentAiKey = key;
+        aiTimers.forEach(clearTimeout);
+        aiTimers = [];
+        if (aiBar) {
+          aiBar.querySelectorAll('.up-tab').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-demo') === key);
           });
         }
-        btns.forEach(function (b) {
-          b.addEventListener('click', function () {
-            show(b.getAttribute('data-demo') || b.getAttribute('data-err'));
-          });
+        var flow = aiFlows[key];
+        if (!aiBody || !flow) return;
+        aiBody.innerHTML = '<div class="up-log-line"><span class="c-purple">' + flow.prompt + '</span></div>';
+        var total = 0;
+        flow.steps.forEach(function (s) {
+          total += s.delay;
+          aiTimers.push(setTimeout(function () {
+            var line = document.createElement('div');
+            line.className = 'up-log-line';
+            line.innerHTML = s.html;
+            aiBody.appendChild(line);
+            if (s.progress) {
+              var track = document.createElement('div');
+              track.className = 'up-prog-track';
+              var fill = document.createElement('div');
+              fill.className = 'up-prog-fill';
+              track.appendChild(fill);
+              aiBody.appendChild(track);
+              setTimeout(function () { fill.style.width = '100%'; }, 40);
+            }
+          }, total));
         });
-        show(btns[0].getAttribute('data-demo') || btns[0].getAttribute('data-err'));
       }
 
-      bindTabs('ai-demo-tabs', 'ai-demo-body', aiDemos);
-      bindTabs('err-demo-tabs', 'err-demo-body', errDemos);
+      if (aiBar) {
+        aiBar.querySelectorAll('.up-tab').forEach(function (b) {
+          b.addEventListener('click', function () { playAiFlow(b.getAttribute('data-demo')); });
+        });
+      }
+      if (replayBtn) replayBtn.addEventListener('click', function () { playAiFlow(currentAiKey); });
+      playAiFlow('java');
+
+      // Live Editable Red-Line Syntax Playground
+      var errSamples = {
+        html: {
+          broken: '<div class="card">\n  <p>Hello World</span>\n</div>',
+          fixed: '<div class="card">\n  <p>Hello World</p>\n</div>'
+        },
+        css: {
+          broken: '.hero-title {\n  color: #2563eb\n  font-size: 24px;\n  margin 12px;\n}',
+          fixed: '.hero-title {\n  color: #2563eb;\n  font-size: 24px;\n  margin: 12px;\n}'
+        },
+        java: {
+          broken: 'package com.demo\npublic class Main {\n  System.out.println("Hi")\n}',
+          fixed: 'package com.demo;\npublic class Main {\n  System.out.println("Hi");\n}'
+        },
+        py: {
+          broken: 'def greet(name)\n    items = [\n        "HTML"\n        "CSS"\n    ]',
+          fixed: 'def greet(name):\n    items = [\n        "HTML",\n        "CSS"\n    ]'
+        }
+      };
+
+      var errBar = document.getElementById('err-demo-tabs');
+      var liveTa = document.getElementById('live-ta');
+      var liveGutter = document.getElementById('live-gutter');
+      var liveErrBar = document.getElementById('live-err-bar');
+      var fixBtn = document.getElementById('err-fix-btn');
+      var currentErrKey = 'html';
+
+      function detectErrors(code, lang) {
+        var lines = code.split('\n');
+        var errs = {};
+        if (lang === 'html') {
+          var stack = [];
+          var voids = { area:1, base:1, br:1, col:1, embed:1, hr:1, img:1, input:1, link:1, meta:1, source:1 };
+          lines.forEach(function (ln, idx) {
+            var re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)([^>]*)>/g, m;
+            while ((m = re.exec(ln)) !== null) {
+              var close = m[1] === '/', tag = m[2].toLowerCase(), self = m[3].trim().endsWith('/') || voids[tag];
+              if (close) {
+                if (!stack.length || stack[stack.length - 1].tag !== tag) errs[idx + 1] = 'Mismatched </' + tag + '>';
+                else stack.pop();
+              } else if (!self) stack.push({ tag: tag, line: idx + 1 });
+            }
+          });
+          stack.forEach(function (s) { errs[s.line] = 'Unclosed <' + s.tag + '>'; });
+        } else if (lang === 'css') {
+          var depth = 0;
+          lines.forEach(function (ln, idx) {
+            var t = ln.trim();
+            if (!t) return;
+            if (depth > 0 && t.indexOf('{') === -1 && t !== '}') {
+              if (t.indexOf(':') === -1) errs[idx + 1] = 'Missing colon :';
+              else if (!t.endsWith(';') && !t.endsWith('}')) {
+                var nxt = (lines[idx + 1] || '').trim();
+                if (nxt && !nxt.startsWith('}')) errs[idx + 1] = 'Missing semicolon ;';
+              }
+            }
+            depth += (t.match(/\{/g) || []).length - (t.match(/\}/g) || []).length;
+          });
+        } else if (lang === 'java') {
+          lines.forEach(function (ln, idx) {
+            var t = ln.trim();
+            if (!t || t.startsWith('//') || t.endsWith(';') || t.endsWith('{') || t.endsWith('}')) return;
+            if (/^(package|import|return|System\.|int|String|cout)/.test(t) || t.endsWith(')') || t.indexOf('=') !== -1) {
+              errs[idx + 1] = 'Missing semicolon ;';
+            }
+          });
+        } else if (lang === 'py') {
+          var bDepth = 0;
+          lines.forEach(function (ln, idx) {
+            var t = ln.trim();
+            if (!t || t.startsWith('#')) return;
+            if (bDepth === 0 && /^(def|class|if|elif|else|for|while|try|except|finally|with)\b/.test(t) && !t.endsWith(':')) {
+              errs[idx + 1] = 'Missing colon :';
+            }
+            var prev = bDepth;
+            bDepth += (t.match(/\[/g) || []).length - (t.match(/\]/g) || []).length;
+            if (prev > 0 && bDepth > 0 && !t.endsWith(',') && !t.endsWith('[')) {
+              var nxt = (lines[idx + 1] || '').trim();
+              if (nxt && !nxt.startsWith(']')) errs[idx + 1] = 'Missing comma ,';
+            }
+          });
+        }
+        return errs;
+      }
+
+      function renderLiveCheck() {
+        if (!liveTa || !liveGutter || !liveErrBar) return;
+        var lines = liveTa.value.split('\n');
+        var errs = detectErrors(liveTa.value, currentErrKey);
+        var errNums = Object.keys(errs);
+        liveGutter.innerHTML = lines.map(function (_, i) {
+          var n = i + 1;
+          return '<div class="' + (errs[n] ? 'is-err' : '') + '">' + n + '</div>';
+        }).join('');
+        if (errNums.length) {
+          liveErrBar.className = 'live-err-bar has-err';
+          liveErrBar.innerHTML = '<span>⚠ ' + errNums.map(function (n) { return 'Line ' + n + ': ' + errs[n]; }).join(' · ') + '</span>';
+        } else {
+          liveErrBar.className = 'live-err-bar is-ok';
+          liveErrBar.innerHTML = '<span>✓ 0 Syntax Errors — Ready to Run!</span>';
+        }
+      }
+
+      function loadErrSample(key, useFixed) {
+        currentErrKey = key;
+        if (errBar) {
+          errBar.querySelectorAll('.up-tab').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-err') === key);
+          });
+        }
+        if (liveTa && errSamples[key]) {
+          liveTa.value = useFixed ? errSamples[key].fixed : errSamples[key].broken;
+          renderLiveCheck();
+        }
+      }
+
+      if (errBar) {
+        errBar.querySelectorAll('.up-tab').forEach(function (b) {
+          b.addEventListener('click', function () { loadErrSample(b.getAttribute('data-err'), false); });
+        });
+      }
+      if (liveTa) liveTa.addEventListener('input', renderLiveCheck);
+      if (fixBtn) fixBtn.addEventListener('click', function () { loadErrSample(currentErrKey, true); });
+      loadErrSample('html', false);
 
       var vpBtn = document.getElementById('vp-toggle-btn');
       var vpFrame = document.getElementById('vp-frame');
