@@ -336,7 +336,7 @@
       <div class="wrap dc-split">
         <div>
           <p class="release-line">
-            <strong>v1.43.2 specs</strong>
+            <strong>v1.43.4 specs</strong>
             <span aria-hidden="true">·</span>
             <span>aarch64 Android</span>
             <span aria-hidden="true">·</span>
@@ -376,7 +376,7 @@
         <div class="dc-console">
           <div class="dc-console-head">
             <strong>Compatibility Calculator</strong>
-            <span>v1.43.2 · 43+ toolchains</span>
+            <span>v1.43.4 · 43+ toolchains</span>
           </div>
 
           <div class="dc-control-group">
@@ -409,7 +409,7 @@
 
           <div id="dc-verdict" class="dc-verdict">
             <strong>Fully supported (smooth performance)</strong>
-            Meets v1.43.2 recommendations for all 43+ offline languages, SmartFixer auto-healing, heavy native compilers (Rust, Go, Java, C++), the :8080 Offline Web Sandbox, and the BYOK AI Assistant.
+            Meets v1.43.4 recommendations for all 43+ offline languages, SmartFixer auto-healing, heavy native compilers (Rust, Go, Java, C++), the :8080 Offline Web Sandbox, and the BYOK AI Assistant.
           </div>
 
           <div class="dc-tier-list">
@@ -434,7 +434,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker">Verified requirements</div>
-          <h2>Hardware baseline for CodeEditor IDE v1.43.2</h2>
+          <h2>Hardware baseline for CodeEditor IDE v1.43.4</h2>
           <p>Measured directly against the embedded Linux environment, PRoot shell, and on-demand toolchain packages.</p>
         </div>
 
@@ -468,7 +468,7 @@
 
         <div class="dc-bars">
           <div class="dc-bar-row">
-            <div class="dc-bar-name">Base App Installer (v1.43.2)</div>
+            <div class="dc-bar-name">Base App Installer (v1.43.4)</div>
             <div class="dc-bar-track"><div class="dc-bar-fill" style="width: 4%;"></div></div>
             <div class="dc-bar-size">3.49 MB</div>
           </div>
@@ -575,7 +575,7 @@
       function updateVerdict() {
         if (state.arch === 32) {
           verdictEl.className = "dc-verdict bad";
-          verdictEl.innerHTML = "<strong>Not supported (32-bit CPU)</strong>CodeEditor IDE v1.43.2 requires a 64-bit ARM (aarch64) processor for native Linux toolchains.";
+          verdictEl.innerHTML = "<strong>Not supported (32-bit CPU)</strong>CodeEditor IDE v1.43.4 requires a 64-bit ARM (aarch64) processor for native Linux toolchains.";
           setTier(tierScript, "t-bad", "Unsupported");
           setTier(tierJvm, "t-bad", "Unsupported");
           setTier(tierHeavy, "t-bad", "Unsupported");
@@ -610,7 +610,7 @@
         }
 
         verdictEl.className = "dc-verdict";
-        verdictEl.innerHTML = "<strong>Fully supported (smooth performance)</strong>Meets v1.43.2 recommendations for all 43 offline languages, heavy native compilers (Rust, Go, Java, C++), the :8080 Pro Browser, and the BYOK AI Assistant.";
+        verdictEl.innerHTML = "<strong>Fully supported (smooth performance)</strong>Meets v1.43.4 recommendations for all 43 offline languages, heavy native compilers (Rust, Go, Java, C++), the :8080 Pro Browser, and the BYOK AI Assistant.";
         setTier(tierScript, "t-ok", "Recommended");
         setTier(tierJvm, "t-ok", "Recommended");
         setTier(tierHeavy, "t-ok", "Recommended");
